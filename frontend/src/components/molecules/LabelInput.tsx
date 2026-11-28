@@ -3,7 +3,7 @@ import "./LabelInput.css";
 type LabelInputFieldProps = {
     labelText:string;
     inputType: string;
-    placeHolder: string;
+    placeHolder?: string;
     value:string;
     fnOnChange:(newValue:string)=>void;
 }

@@ -1,0 +1,18 @@
+
+.input-button {
+    background-color: #7c3aed;
+    color: #f3f4f6;
+    border: none;
+    border-radius: 10px;
+
+    height: 40px;
+    width: 100%;
+
+    margin: 40px auto;
+
+    cursor: pointer;
+}
+
+.input-button:hover{
+    background-color: #3b82f6;
+}
