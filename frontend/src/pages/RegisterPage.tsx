@@ -55,22 +55,22 @@ export default function RegisterPage() {
                     <div className="register-area">
                         <img src="../../images/login/logo_icon.svg" />
                         <h1>CREATE YOUR ACCOUNT</h1>
-                        <p>Enter your data to create an account</p>
+                        <p>Enter your data to create an account (* obligatory)</p>
 
                         <form className="form-container"
                             onSubmit={sendForm}
                         >
-                            <LabelInput labelText="User name" inputType="text" placeHolder="Name LastName" value={name} fnOnChange={manageName} />
+                            <LabelInput labelText="User name *" inputType="text" placeHolder="Name LastName" value={name} fnOnChange={manageName} />
 
-                            <LabelInput labelText="Email adressed" inputType="email" placeHolder="name@example.com" value={email} fnOnChange={manageEmail} />
+                            <LabelInput labelText="Email adressed *" inputType="email" placeHolder="name@example.com" value={email} fnOnChange={manageEmail} />
 
-                            <LabelInput labelText="Password" inputType="password" placeHolder="*************" value={password} fnOnChange={managePassword} />
+                            <LabelInput labelText="Password *" inputType="password" placeHolder="write your password" value={password} fnOnChange={managePassword} />
 
-                            <LabelInput labelText="Repeat password" inputType="password" placeHolder="*************" value={repeatPassword} fnOnChange={manageRepeatPassword} />
+                            <LabelInput labelText="Repeat password *" inputType="password" placeHolder="repeat your password" value={repeatPassword} fnOnChange={manageRepeatPassword} />
 
-                            <LabelInput labelText="Role" inputType="text" placeHolder="listener | artist" value={role} fnOnChange={manageRole} />
+                            <LabelInput labelText="Role *" inputType="text" placeHolder="listener | artist" value={role} fnOnChange={manageRole} />
 
-                            <LabelInput labelText="Bio" inputType="text" value={bio} fnOnChange={manageBio} />
+                            <LabelInput labelText="Bio" inputType="text" placeHolder="describe yourself (opt to you)" value={bio} fnOnChange={manageBio} />
 
                             <Button buttonType="submit" buttonText="Create account" />
                         </form>
