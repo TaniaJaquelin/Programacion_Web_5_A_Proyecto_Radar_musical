@@ -1,54 +1,62 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { Request, Response } from 'express';
 import { ArtistsController } from '../src/controllers/artists.controller';
-import { User, IUser } from '../src/models/User';
+import { User } from '../src/models';
 
-vi.mock('../src/models/User', () => ({
-    User: {
-        findAll: vi.fn(),
-        findByPk: vi.fn()
-    }
+vi.mock('../src/models', () => ({
+  User: {
+    findAll: vi.fn(),
+    findOne: vi.fn(),
+  },
+  Song: {},
+  MusicGenre: {},
 }));
 
-describe('ArtistsController Tests', () => {
-    const artistsController = new ArtistsController();
-    const res = {
-        status: vi.fn().mockReturnThis(),
-        json: vi.fn()
-    } as unknown as Response;
+describe('ArtistsController', () => {
+  let controller: ArtistsController;
+  let req: Partial<Request>;
+  let res: Partial<Response>;
 
-    it('should return all artists', async () => {
-        const req = {} as unknown as Request;
-        const fakeArtists = [{ id: 1, name: 'Artist 1', role: 'artist' }] as unknown as IUser[];
+  beforeEach(() => {
+    vi.clearAllMocks();
+    controller = new ArtistsController();
+    req = {};
+    res = {
+      status: vi.fn().mockReturnThis(),
+      json: vi.fn().mockReturnThis(),
+    };
+  });
 
-        vi.mocked(User.findAll).mockResolvedValue(fakeArtists);
+  it('should return 200 and a list of artists', async () => {
+    const mockArtists = [
+      { id: 1, name: 'Artista Uno', email: 'uno@radar.com', songs: [] },
+    ];
+    vi.mocked(User.findAll).mockResolvedValue(mockArtists as any);
 
-        await artistsController.getAllArtists(req, res);
+    await controller.getAllArtists(req as Request, res as Response);
 
-        expect(res.status).toHaveBeenCalledWith(200);
-        expect(res.json).toHaveBeenCalledWith({ success: true, data: fakeArtists });
-    });
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith([
+      { id: 1, name: 'Artista Uno', email: 'uno@radar.com', bio: null, avatarUrl: null, songs: [] },
+    ]);
+  });
 
-    it('should return an artist by id', async () => {
-        const req = { params: { id: '1' } } as unknown as Request;
-        const fakeArtist = { id: 1, name: 'Artist 1', role: 'artist' } as unknown as IUser;
+  it('should return 404 when artist is not found', async () => {
+    req.params = { id: '999' };
+    vi.mocked(User.findOne).mockResolvedValue(null);
 
-        vi.mocked(User.findByPk).mockResolvedValue(fakeArtist);
+    await controller.getArtistById(req as Request, res as Response);
 
-        await artistsController.getArtistById(req, res);
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({ message: 'Artist not found' });
+  });
 
-        expect(res.status).toHaveBeenCalledWith(200);
-        expect(res.json).toHaveBeenCalledWith({ success: true, data: fakeArtist });
-    });
+  it('should return 400 when artist id is invalid', async () => {
+    req.params = { id: 'abc' };
 
-    it('should return 404 when artist is not found', async () => {
-        const req = { params: { id: '99' } } as unknown as Request;
+    await controller.getArtistById(req as Request, res as Response);
 
-        vi.mocked(User.findByPk).mockResolvedValue(null);
-
-        await artistsController.getArtistById(req, res);
-
-        expect(res.status).toHaveBeenCalledWith(404);
-        expect(res.json).toHaveBeenCalledWith({ success: false, message: "artist not found" });
-    });
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({ message: 'Invalid artist ID' });
+  });
 });
