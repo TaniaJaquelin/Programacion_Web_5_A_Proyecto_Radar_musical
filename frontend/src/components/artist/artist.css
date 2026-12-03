@@ -1,0 +1,242 @@
+
+/*artist page*/
+.artist-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: #121212;
+    color: #f3f4f6;
+    font-family: Arial, sans-serif;
+    text-align: left;
+}
+
+.artist-page * {
+    box-sizing: border-box;
+}
+
+/*artist header*/
+.artist-header {
+    background-color: #1f1f23;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.artist-header h1 {
+    margin: 0;
+    font-size: 24px;
+    text-align: left;
+}
+
+.artist-header p {
+    margin: 0;
+    padding: 0;
+    color: #9ca3af;
+    font-size: 14px;
+    text-align: right;
+}
+
+/*artist menu*/
+.artist-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.artist-sidebar {
+    width: 195px;
+    padding: 20px 15px;
+    background-color: #1f1f23;
+}
+
+.artist-sidebar p {
+    margin: 0;
+    padding: 12px;
+    text-align: left;
+}
+
+.artist-active {
+    background-color: #7c3aed;
+    border-radius: 8px;
+}
+
+.artist-main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+/*artist information*/
+.artist-profile-box {
+    background-color: #1f1f23;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.artist-photo {
+    background-color: #7c3aed;
+    width: 130px;
+    height: 130px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #f3f4f6;
+}
+
+.artist-photo img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.artist-information h2 {
+    margin: 5px 0 12px;
+    font-size: 28px;
+    text-align: left;
+}
+
+.artist-information p {
+    margin: 0;
+    padding: 0;
+    color: #9ca3af;
+    text-align: left;
+}
+
+.artist-information .artist-label {
+    color: #3b82f6;
+    font-size: 12px;
+}
+
+/*artist songs*/
+.artist-songs-box,
+.artist-about-box {
+    margin-top: 25px;
+}
+
+.artist-songs-box h2,
+.artist-about-box h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.artist-song-list,
+.artist-empty,
+.artist-about-box p {
+    background-color: #1f1f23;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.artist-song-row {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+    align-items: center;
+    border-bottom: 1px solid #393939;
+}
+
+.artist-song-row h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.artist-song-row p,
+.artist-empty,
+.artist-about-box p {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+
+/*artist menu*/
+.artist-sidebar .artist-active {
+    display: block;
+    padding: 12px;
+    color: #f3f4f6;
+    text-decoration: none;
+}
+
+/*artist buttons*/
+.artist-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.artist-actions h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.artist-actions button {
+    background-color: #7c3aed;
+    color: #f3f4f6;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/*artist search*/
+.artist-songs-box input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    background-color: #1f1f23;
+    color: #f3f4f6;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+}
+
+/*artist results*/
+.artist-result {
+    display: block;
+    background-color: #1f1f23;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    color: #f3f4f6;
+    text-decoration: none;
+}
+
+.artist-result:hover {
+    background-color: #303036;
+}
+
+.artist-result h3 {
+    margin: 0;
+}
+
+.artist-result p {
+    color: #9ca3af;
+    margin: 8px 0;
+}
+
+.artist-result span,
+.artist-information a {
+    display: inline-block;
+    color: #3b82f6;
+    margin-top: 10px;
+}
+
+/*song player*/
+.artist-song-row audio {
+    display: block;
+    margin-top: 10px;
+    max-width: 100%;
+}
