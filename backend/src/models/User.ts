@@ -12,6 +12,7 @@ export interface IUser extends Model {
   profile_Picture?: string;
   bio?: string;
   active: boolean;
+  refreshToken: string | null;
 }
 
 export const User = sequelize.define<IUser>(
@@ -50,6 +51,10 @@ export const User = sequelize.define<IUser>(
     active: {
       type: DataTypes.BOOLEAN,
       defaultValue: true,
+    },
+    refreshToken:{
+      type: DataTypes.STRING,
+      defaultValue: null
     },
   },
   { timestamps: true },
