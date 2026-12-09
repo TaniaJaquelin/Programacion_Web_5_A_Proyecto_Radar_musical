@@ -25,3 +25,8 @@ GET http://localhost:3000/api/v1/artists
 ###get artist by id
 GET http://localhost:3000/api/v1/artists/5
 
+### search external tracks (Spotify)
+GET http://localhost:3000/api/v1/external/tracks?q=daft%20punk&limit=5
+
+### search external artists (Spotify)
+GET http://localhost:3000/api/v1/external/artists?q=soda%20stereo&limit=5
