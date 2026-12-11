@@ -1,0 +1,30 @@
+.rm-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.rm-field-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #f3f4f6;
+}
+
+.rm-field-select {
+  background-color: #2a2a2e;
+  color: #f3f4f6;
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  height: 42px;
+  padding: 0 12px;
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.rm-field-select:focus {
+  border-color: #7c3aed;
+}

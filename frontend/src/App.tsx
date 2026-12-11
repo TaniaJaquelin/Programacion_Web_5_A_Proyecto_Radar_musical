@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ArtistPage from "./pages/ArtistPage";
+import EditProfilePage from "./pages/EditProfilePage";
+import UploadMusicPage from "./pages/UploadMusicPage";
 
 function App() {
     return (
@@ -11,6 +13,8 @@ function App() {
                 <Route path="/register" element={<RegisterPage/>}/>
                 <Route path="/artists/:id" element={<ArtistPage/>}/>
                 <Route path="/artists" element={<ArtistPage/>}/>
+                <Route path="/upload" element={<UploadMusicPage/>}/>
+                <Route path="/profile/edit" element={<EditProfilePage/>}/>
             </Routes>
         </BrowserRouter>
     )
