@@ -1,0 +1,64 @@
+.rm-file-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #2a2a2e;
+  border: 2px dashed #7c3aed;
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rm-file-box:hover {
+  background-color: #323238;
+  border-color: #3b82f6;
+}
+
+.rm-file-box--accent {
+  background: linear-gradient(145deg, #6d28d9, #7c3aed);
+  border: none;
+  min-height: 240px;
+}
+
+.rm-file-preview {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.rm-file-trigger {
+  background-color: #f3f4f6;
+  color: #121212;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.rm-file-trigger:hover {
+  background-color: #e5e7eb;
+}
+
+.rm-file-hidden-input {
+  display: none;
+}
+
+.rm-file-name {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+  word-break: break-all;
+  max-width: 90%;
+}
+
+.rm-file-hint {
+  font-size: 0.8rem;
+  color: #d1d5db;
+}
