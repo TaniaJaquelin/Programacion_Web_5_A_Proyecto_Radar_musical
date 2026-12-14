@@ -7,7 +7,7 @@ import AlertMessage from "../components/molecules/AlertMessage";
 import type { AlertState } from "../types/alert";
 import { Link, useNavigate } from "react-router-dom";
 
-function App() {
+function LoginPage() {
     const navigate = useNavigate();
 
     //creating login hooks
@@ -135,4 +135,4 @@ function App() {
     )
 }
 
-export default App
+export default LoginPage

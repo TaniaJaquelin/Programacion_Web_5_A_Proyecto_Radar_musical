@@ -7,6 +7,7 @@ import AlertMessage from "../components/molecules/AlertMessage";
 import type { AlertState } from "../types/alert";
 import { RegisterUser } from "../auth/services/auth.service";
 
+
 export default function RegisterPage() {
     const navigate = useNavigate();
 
