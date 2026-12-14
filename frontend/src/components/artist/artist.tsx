@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getArtists, getArtistById } from "./artist.service";
@@ -6,10 +5,8 @@ import type { ArtistData } from "./artist.service";
 import "./artist.css";
 
 function Artist() {
-    //get artist id from url
     const { id } = useParams();
 
-    //creating artist hooks
     const [artist, setArtist] = useState<ArtistData | null>(null);
     const [artists, setArtists] = useState<ArtistData[]>([]);
     const [search, setSearch] = useState("");
@@ -17,7 +14,14 @@ function Artist() {
     const [loading, setLoading] = useState(true);
     const [refresh, setRefresh] = useState(0);
 
-    //get artists from backend
+    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:3000";
+    const resolveUrl = (rawUrl?: string | null) => {
+        if (!rawUrl) return "";
+        return rawUrl.startsWith("http")
+            ? rawUrl
+            : `${apiBase}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+    };
+
     useEffect(() => {
         let active = true;
 
@@ -28,7 +32,6 @@ function Artist() {
             setArtists([]);
 
             if (id) {
-                //get one artist
                 const artistId = Number(id);
 
                 if (!Number.isInteger(artistId) || artistId <= 0) {
@@ -45,7 +48,6 @@ function Artist() {
                     }
                 }
             } else {
-                //get all artists
                 const data = await getArtists();
 
                 if (!active) return;
@@ -67,15 +69,15 @@ function Artist() {
         };
     }, [id, refresh]);
 
-    //search artists by name
     const filteredArtists = artists.filter((item) =>
         item.name.toLowerCase().includes(search.toLowerCase())
     );
 
-    //reload artist data
     const reloadData = () => {
         setRefresh(refresh + 1);
     };
+
+    const avatarSrc = resolveUrl(artist?.avatarUrl);
 
     return (
         <div className="artist-page">
@@ -112,7 +114,6 @@ function Artist() {
                         </section>
                     )}
 
-                    {/*show artists list*/}
                     {!loading && !message && !id && (
                         <section className="artist-songs-box">
                             <label htmlFor="artistSearch">
@@ -149,14 +150,13 @@ function Artist() {
                         </section>
                     )}
 
-                    {/*show selected artist*/}
                     {!loading && artist && (
                         <>
                             <section className="artist-profile-box">
                                 <div className="artist-photo">
-                                    {artist.avatarUrl ? (
+                                    {avatarSrc ? (
                                         <img
-                                            src={artist.avatarUrl}
+                                            src={avatarSrc}
                                             alt={artist.name}
                                         />
                                     ) : (
@@ -185,27 +185,31 @@ function Artist() {
 
                                 {artist.songs && artist.songs.length > 0 ? (
                                     <div className="artist-song-list">
-                                        {artist.songs.map((song, index) => (
-                                            <div
-                                                className="artist-song-row"
-                                                key={song.id}
-                                            >
-                                                <span>{index + 1}</span>
+                                        {artist.songs.map((song, index) => {
+                                            const audioSrc = resolveUrl(song.audioUrl);
 
-                                                <div>
-                                                    <h3>{song.title}</h3>
-                                                    <p>{song.genre || "No genre"}</p>
+                                            return (
+                                                <div
+                                                    className="artist-song-row"
+                                                    key={song.id}
+                                                >
+                                                    <span>{index + 1}</span>
 
-                                                    {song.audioUrl && (
-                                                        <audio
-                                                            controls
-                                                            preload="none"
-                                                            src={song.audioUrl}
-                                                        />
-                                                    )}
+                                                    <div>
+                                                        <h3>{song.title}</h3>
+                                                        <p>{song.genre || "No genre"}</p>
+
+                                                        {audioSrc && (
+                                                            <audio
+                                                                controls
+                                                                preload="none"
+                                                                src={audioSrc}
+                                                            />
+                                                        )}
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        ))}
+                                            );
+                                        })}
                                     </div>
                                 ) : (
                                     <p className="artist-empty">

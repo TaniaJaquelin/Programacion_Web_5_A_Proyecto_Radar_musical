@@ -12,36 +12,44 @@ body {
     min-height: 100vh;
 }
 
+.Register-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    box-sizing: border-box;
+}
+
 h1 {
     text-align: center;
 }
 
-p{
+p {
     text-align: center;
     padding: 5px;
 }
 
 .register-area {
     background-color: #1f1f23;
-
     width: 300px;
     height: 70%;
-
     border-radius: 10px;
     padding: 40px 30px;
-
-    img{
-        width: 30%;
-        height: 30%;
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-    }
 }
 
-.form-container{
-    padding-top: 30px;
+.register-area img {
+    width: 30%;
+    height: 30%;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
 
+.form-container {
+    padding-top: 30px;
     display: flex;
     flex-direction: column;
 }
