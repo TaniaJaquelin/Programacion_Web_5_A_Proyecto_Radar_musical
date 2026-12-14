@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./UploadMusicPage.css";
 import LabelInput from "../components/molecules/LabelInput";
@@ -9,19 +10,58 @@ import AlertMessage from "../components/molecules/AlertMessage";
 import Button from "../components/atoms/Button";
 import type { AlertState } from "../types/alert";
 import type { SelectOption } from "../types/forms";
+import { getMusicGenres, uploadSong } from "../services/songs.service";
+import axios from "axios";
 
-const GENRE_OPTIONS: SelectOption[] = [
-    { value: "rock", label: "Rock" },
-    { value: "pop", label: "Pop" },
-    { value: "indie", label: "Indie" },
-    { value: "hip-hop", label: "Hip-Hop / Rap" },
-    { value: "electronic", label: "Electronic" },
-    { value: "regional", label: "Regional / Folk" },
-    { value: "jazz", label: "Jazz / Soul" }
-];
+
 
 export default function UploadMusicPage() {
     const navigate = useNavigate();
+
+
+    //save music genres
+    const [genreOptions, setGenreOptions] = useState<SelectOption[]>([]);
+    const [loadingGenres, setLoadingGenres] = useState(true);
+
+    //load genres from backend
+    useEffect(() => {
+        let active = true;
+
+        const loadGenres = async () => {
+            try {
+                const genres = await getMusicGenres();
+
+                if (!active) return;
+
+                const options = genres.map((item) => ({
+                    value: String(item.id),
+                    label: item.name
+                }));
+
+                setGenreOptions(options);
+            } catch (error) {
+                console.log(error);
+
+                if (active) {
+                    setAlert({
+                        type: "error",
+                        message: "Could not load music genres"
+                    });
+                }
+            } finally {
+                if (active) {
+                    setLoadingGenres(false);
+                }
+            }
+        };
+
+        loadGenres();
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
 
     //creating upload hooks
     const [title, setTitle] = useState("");
@@ -36,6 +76,9 @@ export default function UploadMusicPage() {
     const [audioError, setAudioError] = useState("");
     const [coverError, setCoverError] = useState("");
     const [alert, setAlert] = useState<AlertState>(null);
+
+    //upload status
+    const [sending, setSending] = useState(false);
 
     //creating upload events
     const manageTitle = (inputText: string) => {
@@ -94,9 +137,11 @@ export default function UploadMusicPage() {
         return isValid;
     }
 
-    const sendForm = (event: React.SubmitEvent<HTMLFormElement>) => {
+    const sendForm = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         setAlert(null);
+
+        if (sending) return;
 
         if (!validateForm()) {
             setAlert({
@@ -106,10 +151,59 @@ export default function UploadMusicPage() {
             return;
         }
 
-        setAlert({
-            type: "success",
-            message: `Track "${title.trim()}" validated and ready to publish`
-        });
+        //get login token
+        const token = sessionStorage.getItem("authToken");
+
+        if (!token) {
+            setAlert({
+                type: "error",
+                message: "Please sign in with an artist account"
+            });
+            return;
+        }
+
+        if (!audioFile) return;
+
+        //prepare song data
+        const formData = new FormData();
+
+        formData.append("title", title.trim());
+        formData.append("genreId", genre);
+        formData.append("audio", audioFile);
+
+        if (coverFile) {
+            formData.append("cover", coverFile);
+        }
+
+        setSending(true);
+
+        try {
+            //upload song with axios
+            await uploadSong(formData, token);
+
+            setAlert({
+                type: "success",
+                message: "Song uploaded successfully"
+            });
+
+        } catch (error) {
+            let message = "Could not upload song";
+
+            if (axios.isAxiosError(error)) {
+                const serverMessage = error.response?.data?.message;
+
+                if (typeof serverMessage === "string") {
+                    message = serverMessage;
+                }
+            }
+
+            setAlert({
+                type: "error",
+                message
+            });
+        } finally {
+            setSending(false);
+        }
     }
 
     return (
@@ -176,14 +270,22 @@ export default function UploadMusicPage() {
                                 fnOnChange={manageTitle}
                             />
 
+                            
                             <LabelSelect
                                 labelText="Music Genre *"
-                                placeholder="Select a genre"
-                                options={GENRE_OPTIONS}
+                                placeholder={
+                                    loadingGenres
+                                        ? "Loading genres..."
+                                        : genreOptions.length === 0
+                                            ? "No genres available"
+                                            : "Select a genre"
+                                }
+                                options={genreOptions}
                                 value={genre}
                                 error={genreError}
                                 fnOnChange={manageGenre}
                             />
+
 
                             <LabelTextArea
                                 labelText="Track Description / Credits"
@@ -203,7 +305,16 @@ export default function UploadMusicPage() {
                         >
                             Back
                         </button>
-                        <Button buttonType="submit" buttonText="Publish" />
+                       
+                        <Button
+                            buttonType="submit"
+                            buttonText={sending ? "Publishing..." : "Publish"}
+                            disabled={
+                                sending ||
+                                loadingGenres ||
+                                genreOptions.length === 0
+                            }
+                        />
                     </div>
                 </form>
             </div>

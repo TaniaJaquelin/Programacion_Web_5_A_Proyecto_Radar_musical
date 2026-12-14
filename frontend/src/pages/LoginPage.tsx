@@ -73,6 +73,20 @@ function LoginPage() {
             return;
         }
 
+        //save login token
+        const loginData = login.data as { token?: string } | undefined;
+
+        if (!loginData?.token) {
+            setAlert({
+                type: "error",
+                message: "Authentication token was not received"
+            });
+            return;
+        }
+
+        sessionStorage.setItem("authToken", loginData.token);
+
+
         setAlert({
             type: "success",
             message: login.message
