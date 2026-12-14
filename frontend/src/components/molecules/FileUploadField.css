@@ -1,64 +1,62 @@
-.rm-file-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background-color: #2a2a2e;
-  border: 2px dashed #7c3aed;
-  border-radius: 16px;
-  padding: 24px 16px;
-  text-align: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+.file-upload-box {
+    background-color: #121212;
+    border: 1px dashed #7C3AED;
+    border-radius: 10px;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
 }
 
-.rm-file-box:hover {
-  background-color: #323238;
-  border-color: #3b82f6;
+.file-upload-box-accent {
+    background-color: #7C3AED;
+    border: none;
+    min-height: 210px;
 }
 
-.rm-file-box--accent {
-  background: linear-gradient(145deg, #6d28d9, #7c3aed);
-  border: none;
-  min-height: 240px;
+.file-upload-box-error {
+    border: 1px solid #7C3AED;
 }
 
-.rm-file-preview {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+.file-upload-preview {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 10px;
 }
 
-.rm-file-trigger {
-  background-color: #f3f4f6;
-  color: #121212;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 20px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+.file-upload-button {
+    background-color: #9CA3AF;
+    color: #121212;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
-.rm-file-trigger:hover {
-  background-color: #e5e7eb;
+.file-upload-button:hover {
+    background-color: #F3F4F6;
 }
 
-.rm-file-hidden-input {
-  display: none;
+.file-hidden-input {
+    display: none;
 }
 
-.rm-file-name {
-  font-size: 0.85rem;
-  color: #e5e7eb;
-  word-break: break-all;
-  max-width: 90%;
+.file-upload-name {
+    color: #F3F4F6;
+    font-size: 13px;
+    word-break: break-all;
 }
 
-.rm-file-hint {
-  font-size: 0.8rem;
-  color: #d1d5db;
+.file-upload-hint {
+    color: #9CA3AF;
+    font-size: 12px;
+}
+
+.file-upload-box-accent .file-upload-hint {
+    color: #F3F4F6;
 }
