@@ -31,8 +31,4 @@ export const loginValidator = [
     body('password')
         .isString().withMessage('password must be a string').bail()
         .notEmpty().withMessage('password is required'),
-    body('bio')
-        .optional()
-        .isString().withMessage('bio must be a string').bail()
-        .isLength({ max: 255 }).withMessage('bio must be at most 255 characters'),
 ];
