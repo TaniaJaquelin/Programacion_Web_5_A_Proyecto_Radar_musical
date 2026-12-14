@@ -6,6 +6,7 @@ export const registerValidator = [
         .trim().notEmpty().withMessage('user name is required'),
     body('email')
         .isString().withMessage('email must be a string').bail()
+        .trim().toLowerCase()
         .isEmail().withMessage('invalid email'),
     body('password')
         .isString().withMessage('password must be a string').bail()
@@ -16,7 +17,11 @@ export const registerValidator = [
         .custom((value, { req }) => value === req.body.password).withMessage('passwords do not match'),
     body('role')
         .isString().withMessage('role must be a string').bail()
-        .trim().notEmpty().withMessage('role is required').isIn(["listener","artist"]).withMessage("invalid role"),
+        .trim().notEmpty().withMessage('role is required').isIn(["listener", "artist"]).withMessage("invalid role"),
+    body('bio')
+        .optional()
+        .isString().withMessage('bio must be a string').bail()
+        .isLength({ max: 255 }).withMessage('bio must be at most 255 characters'),
 ];
 
 export const loginValidator = [
@@ -26,4 +31,8 @@ export const loginValidator = [
     body('password')
         .isString().withMessage('password must be a string').bail()
         .notEmpty().withMessage('password is required'),
+    body('bio')
+        .optional()
+        .isString().withMessage('bio must be a string').bail()
+        .isLength({ max: 255 }).withMessage('bio must be at most 255 characters'),
 ];

@@ -17,17 +17,17 @@ h1 {
     text-align: center;
 }
 
-p{
+p {
     text-align: center;
     padding: 5px;
 }
 
-a{
+a {
     text-decoration: none;
     color: #7c3aed;
 }
 
-a:hover{
+a:hover {
     color: #3b82f6;
 }
 
@@ -40,7 +40,7 @@ a:hover{
     border-radius: 10px;
     padding: 40px 30px;
 
-    img{
+    img {
         width: 30%;
         height: 30%;
         display: block;
@@ -49,11 +49,21 @@ a:hover{
     }
 }
 
-.form-container{
+.form-container {
     padding-top: 30px;
 
     display: flex;
     flex-direction: column;
 }
 
+.alert-message {
+    color: #f87171;
+    font-size: 14px;
+    margin: 0;
+}
 
+.global-message {
+    color: #22b056;
+    font-size: 14px;
+    margin: 0;
+}

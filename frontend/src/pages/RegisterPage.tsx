@@ -3,16 +3,24 @@ import "./RegisterPage.css";
 import LabelInput from "../components/molecules/LabelInput";
 import Button from "../components/atoms/Button";
 import { RegisterUser } from "../auth/services/auth.service";
+import { useNavigate } from "react-router-dom";
+
 
 
 export default function RegisterPage() {
+    //to change the page view
+    const navigate = useNavigate();
+
     //creating login hooks
     const [name, setName] = useState("");
-    const [email,setEmail] = useState("");
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [repeatPassword, setRepeatPassword] = useState("");
     const [role, setRole] = useState("");
     const [bio, setBio] = useState("");
+
+    const [alertMessage, setAlertMessage] = useState("");
+    const [globalMessage, setGlobalMessage] = useState("");
 
 
     //creating login events
@@ -20,7 +28,7 @@ export default function RegisterPage() {
         setName(inputText);
     }
 
-    const manageEmail = (inputText:string)=>{
+    const manageEmail = (inputText: string) => {
         setEmail(inputText);
     }
 
@@ -43,9 +51,20 @@ export default function RegisterPage() {
     const sendForm = async (event: React.SubmitEvent<HTMLFormElement>) => {
         //this avoid to refresh the page (inputs won't errase)
         event.preventDefault();
+        //clear messages
+        setAlertMessage("");
+        setGlobalMessage("");
+
         //we use the auth.service to do a post request
-        const register = await RegisterUser({name, email, password, repeatPassword, role, bio});
-        console.log(register);
+        const register = await RegisterUser({ name, email, password, repeatPassword, role, bio });
+        if (!register) {
+            setAlertMessage("Could not create the account. Check your data (the password needs 8+ characters with upper case, lower case and a number, and the email may already be registered.)");
+            return;
+        } else {
+            setGlobalMessage("account created succesful");
+            //going back to login page
+            navigate("/");
+        }
     }
 
     return (
@@ -71,6 +90,9 @@ export default function RegisterPage() {
                             <LabelInput labelText="Role *" inputType="text" placeHolder="listener | artist" value={role} fnOnChange={manageRole} />
 
                             <LabelInput labelText="Bio" inputType="text" placeHolder="describe yourself (opt to you)" value={bio} fnOnChange={manageBio} />
+
+                            {alertMessage && <p className='alert-message' role='alert'>{alertMessage}</p>}
+                            {globalMessage && <p className='global-message' role='alert'>{globalMessage}</p>}
 
                             <Button buttonType="submit" buttonText="Create account" />
                         </form>
