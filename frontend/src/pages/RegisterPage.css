@@ -46,15 +46,3 @@ p{
     display: flex;
     flex-direction: column;
 }
-
-.alert-message {
-    color: #f87171;
-    font-size: 14px;
-    margin: 0;
-}
-
-.global-message {
-    color: #22b056;
-    font-size: 14px;
-    margin: 0;
-}

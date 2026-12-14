@@ -1,61 +1,66 @@
-.profile-edit-wrapper {
-  min-height: 100vh;
-  width: 100%;
-  background-color: #121212;
-  color: #f3f4f6;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-  box-sizing: border-box;
+.profile-container {
+    min-height: 100vh;
+    width: 100%;
+    background-color: #121212;
+    color: #F3F4F6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    box-sizing: border-box;
 }
 
-.profile-edit-card {
-  background-color: #1f1f23;
-  width: 100%;
-  max-width: 720px;
-  border-radius: 20px;
-  padding: 32px 36px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+.profile-area {
+    background-color: #1F1F23;
+    width: 100%;
+    max-width: 720px;
+    border-radius: 10px;
+    padding: 32px 36px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-.profile-edit-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #2e2e34;
-  padding-bottom: 14px;
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #121212;
+    padding-bottom: 14px;
 }
 
-.profile-edit-title {
-  margin: 0;
-  font-size: 1.4rem;
-  font-weight: 600;
-  text-align: left;
+.profile-header h1 {
+    margin: 0;
+    font-size: 22px;
+    text-align: left;
 }
 
-.profile-edit-grid {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 28px;
-  align-items: start;
+.profile-columns {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
 }
 
-.profile-edit-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 14px;
-  margin-top: 8px;
-  padding-top: 18px;
-  border-top: 1px solid #2e2e34;
+.profile-avatar-column {
+    width: 220px;
+    flex-shrink: 0;
+}
+
+.profile-fields-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
 @media (max-width: 680px) {
-  .profile-edit-grid {
-    grid-template-columns: 1fr;
-  }
+    .profile-columns {
+        flex-direction: column;
+    }
+
+    .profile-avatar-column,
+    .profile-fields-column {
+        width: 100%;
+    }
 }

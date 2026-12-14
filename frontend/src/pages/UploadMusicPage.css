@@ -1,151 +1,127 @@
-.upload-page-wrapper {
-  min-height: 100vh;
-  width: 100%;
-  background-color: #121212;
-  color: #f3f4f6;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-  box-sizing: border-box;
+.upload-container {
+    min-height: 100vh;
+    width: 100%;
+    background-color: #121212;
+    color: #F3F4F6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    box-sizing: border-box;
 }
 
-.upload-global-container {
-  background-color: #1f1f23;
-  width: 100%;
-  max-width: 1040px;
-  border-radius: 20px;
-  padding: 28px 36px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+.upload-area {
+    background-color: #1F1F23;
+    width: 100%;
+    max-width: 960px;
+    border-radius: 10px;
+    padding: 32px 36px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .upload-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #2e2e34;
-  padding-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #121212;
+    padding-bottom: 14px;
 }
 
 .upload-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: #f3f4f6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #F3F4F6;
+    text-decoration: none;
 }
 
-.upload-brand-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0;
+.upload-brand h1 {
+    font-size: 24px;
+    margin: 0;
+    text-align: left;
 }
 
-.upload-nav-links {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.upload-nav {
+    display: flex;
+    gap: 12px;
 }
 
 .upload-nav-link {
-  color: #d1d5db;
-  text-decoration: none;
-  font-size: 0.95rem;
-  padding: 8px 14px;
-  border-radius: 8px;
-  background-color: #2a2a2e;
-  transition: background-color 0.2s ease, color 0.2s ease;
+    background-color: #121212;
+    color: #F3F4F6;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-decoration: none;
 }
 
 .upload-nav-link:hover {
-  background-color: #7c3aed;
-  color: #ffffff;
+    background-color: #7C3AED;
+    color: #F3F4F6;
 }
 
-.upload-page-heading {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 600;
-  text-align: left;
+.upload-subtitle {
+    margin: 0;
+    font-size: 20px;
+    color: #F3F4F6;
+    text-align: left;
 }
 
-.upload-form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr;
-  gap: 32px;
-  align-items: start;
+.upload-columns {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
 }
 
-.upload-media-column,
-.upload-fields-column {
-  display: flex;
-  flex-direction: column;
+.upload-left-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.upload-actions-row {
-  display: flex;
-  justify-content: flex-end;
-  gap: 16px;
-  margin-top: 12px;
-  padding-top: 20px;
-  border-top: 1px solid #2e2e34;
+.upload-right-column {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.upload-btn-publish,
-.upload-btn-back {
-  border: none;
-  border-radius: 10px;
-  height: 42px;
-  min-width: 160px;
-  padding: 0 24px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
+.upload-buttons-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #121212;
 }
 
-.upload-btn-publish {
-  background-color: #7c3aed;
-  color: #f3f4f6;
+.secondary-button {
+    background-color: #9CA3AF;
+    color: #121212;
+    border: none;
+    border-radius: 10px;
+    height: 40px;
+    padding: 0 24px;
+    font-size: 16px;
+    cursor: pointer;
 }
 
-.upload-btn-publish:hover {
-  background-color: #3b82f6;
-}
-
-.upload-btn-back {
-  background-color: #9ca3af;
-  color: #121212;
-}
-
-.upload-btn-back:hover {
-  background-color: #f3f4f6;
-}
-
-.upload-status-banner {
-  background-color: #2a2a2e;
-  border-left: 4px solid #7c3aed;
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 0.9rem;
-  color: #e5e7eb;
+.secondary-button:hover {
+    background-color: #F3F4F6;
 }
 
 @media (max-width: 768px) {
-  .upload-form-grid {
-    grid-template-columns: 1fr;
-  }
+    .upload-columns {
+        flex-direction: column;
+    }
 
-  .upload-actions-row {
-    flex-direction: column-reverse;
-  }
-
-  .upload-btn-publish,
-  .upload-btn-back {
-    width: 100%;
-  }
+    .upload-left-column,
+    .upload-right-column {
+        width: 100%;
+    }
 }

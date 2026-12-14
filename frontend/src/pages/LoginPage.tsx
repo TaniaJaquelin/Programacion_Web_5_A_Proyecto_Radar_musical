@@ -3,48 +3,84 @@ import "./LoginPage.css";
 import { loginUser } from "../auth/services/auth.service";
 import LabelInput from "../components/molecules/LabelInput";
 import Button from "../components/atoms/Button";
+import AlertMessage from "../components/molecules/AlertMessage";
+import type { AlertState } from "../types/alert";
 import { Link, useNavigate } from "react-router-dom";
 
 function LoginPage() {
-    //to change the page view
     const navigate = useNavigate();
 
     //creating login hooks
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [alertMessage, setAlertMessage] = useState("");
-    const [globalMessage, setGlobalMessage] = useState("");
-
+    const [emailError, setEmailError] = useState("");
+    const [passwordError, setPasswordError] = useState("");
+    const [alert, setAlert] = useState<AlertState>(null);
+    const [loading, setLoading] = useState(false);
 
     //creating login events
     const manageEmail = (inputText: string) => {
         setEmail(inputText);
+        setEmailError("");
     }
 
     const managePassword = (inputText: string) => {
         setPassword(inputText);
+        setPasswordError("");
+    }
+
+    const validateForm = () => {
+        let isValid = true;
+
+        if (!email.trim()) {
+            setEmailError("Email is required");
+            isValid = false;
+        } else if (!email.includes("@") || !email.includes(".")) {
+            setEmailError("Enter a valid email address");
+            isValid = false;
+        }
+
+        if (!password.trim()) {
+            setPasswordError("Password is required");
+            isValid = false;
+        }
+
+        return isValid;
     }
 
     const sendForm = async (event: React.SubmitEvent<HTMLFormElement>) => {
         //this avoid to refresh the page (inputs won't errase)
         event.preventDefault();
-        //clean the messages
-        setAlertMessage("");
-        setGlobalMessage("");
+        setAlert(null);
 
-        //we use the auth.service to do a post request
-        const login = await loginUser({ email, password });
-        if (!login) {
-            setAlertMessage("Invalid email or password");
+        if (!validateForm()) {
+            setAlert({
+                type: "warning",
+                message: "Please complete all required fields correctly"
+            });
             return;
-        } else {
-            setGlobalMessage("Login succesful");
-            //backend respond token and refreshtoken (we will implement its function in the future)
-
-            //change to home page
-            navigate("/artists");
-
         }
+
+        setLoading(true);
+        const login = await loginUser({ email: email.trim(), password });
+        setLoading(false);
+
+        if (!login.ok) {
+            setAlert({
+                type: "error",
+                message: login.message
+            });
+            return;
+        }
+
+        setAlert({
+            type: "success",
+            message: login.message
+        });
+
+        setTimeout(() => {
+            navigate("/artists");
+        }, 1000);
     }
 
     return (
@@ -52,22 +88,42 @@ function LoginPage() {
             <section>
                 <div className="login-container">
                     <div className="sign-in-area">
-                        <img src="./images/login/logo_icon.svg" />
+                        <img src="./images/login/logo_icon.svg" alt="Radar Musical" />
                         <h1>Radar Musical</h1>
                         <p>Discover your favorite music style and local artists</p>
 
-                        <form className="form-container"
-                            onSubmit={sendForm}
-                        >
-                            <LabelInput labelText="Email adressed" inputType="email" placeHolder="name@example.com" value={email} fnOnChange={manageEmail} />
+                        <form className="form-container" onSubmit={sendForm} noValidate>
+                            {alert && (
+                                <AlertMessage
+                                    type={alert.type}
+                                    message={alert.message}
+                                    onClose={() => setAlert(null)}
+                                />
+                            )}
 
-                            <LabelInput labelText="Password" inputType="password" placeHolder="*************" value={password} fnOnChange={managePassword} />
+                            <LabelInput
+                                labelText="Email adressed"
+                                inputType="email"
+                                placeHolder="name@example.com"
+                                value={email}
+                                error={emailError}
+                                fnOnChange={manageEmail}
+                            />
 
-                            {alertMessage && <p className='alert-message' role='alert'>{alertMessage}</p>}
-                            {globalMessage && <p className='global-message' role='alert'>{globalMessage}</p>}
+                            <LabelInput
+                                labelText="Password"
+                                inputType="password"
+                                placeHolder="*************"
+                                value={password}
+                                error={passwordError}
+                                fnOnChange={managePassword}
+                            />
 
-
-                            <Button buttonType="submit" buttonText="Sign In" />
+                            <Button
+                                buttonType="submit"
+                                buttonText={loading ? "Signing in..." : "Sign In"}
+                                disabled={loading}
+                            />
                         </form>
                     </div>
                     <div className="sign-up-area">

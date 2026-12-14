@@ -1,81 +1,78 @@
-import { useRef, useState, useEffect } from "react";
+import { useState } from "react";
+import "./LabelInput.css";
 import "./FileUploadField.css";
 
 type FileUploadFieldProps = {
-  labelText: string;
-  buttonText: string;
-  accept: string;
-  hintText?: string;
-  variant?: "default" | "accent";
-  showImagePreview?: boolean;
-  file: File | null;
-  onFileSelect: (file: File | null) => void;
-};
+    labelText: string;
+    buttonText: string;
+    accept: string;
+    hintText?: string;
+    variant?: "default" | "accent";
+    showImagePreview?: boolean;
+    file: File | null;
+    error?: string;
+    fnOnChange: (newFile: File | null) => void;
+}
 
 export default function FileUploadField({
-  labelText,
-  buttonText,
-  accept,
-  hintText,
-  variant = "default",
-  showImagePreview = false,
-  file,
-  onFileSelect,
+    labelText,
+    buttonText,
+    accept,
+    hintText,
+    variant = "default",
+    showImagePreview = false,
+    file,
+    error,
+    fnOnChange
 }: FileUploadFieldProps) {
-  const inputRef = useRef<HTMLInputElement | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+    const [previewUrl, setPreviewUrl] = useState("");
 
-  useEffect(() => {
-    if (!file || !showImagePreview) {
-      setPreviewUrl(null);
-      return;
+    const manageFileChange = (evento: React.ChangeEvent<HTMLInputElement>) => {
+        const selectedFile = evento.target.files?.[0] ?? null;
+        fnOnChange(selectedFile);
+
+        if (selectedFile && showImagePreview) {
+            setPreviewUrl(URL.createObjectURL(selectedFile));
+        } else {
+            setPreviewUrl("");
+        }
     }
 
-    const objectUrl = URL.createObjectURL(file);
-    setPreviewUrl(objectUrl);
+    const boxClassName = [
+        "file-upload-box",
+        variant === "accent" ? "file-upload-box-accent" : "",
+        error ? "file-upload-box-error" : ""
+    ].join(" ").trim();
 
-    return () => URL.revokeObjectURL(objectUrl);
-  }, [file, showImagePreview]);
+    return (
+        <div className="labelInput-container">
+            <label className="field-label">{labelText}</label>
+            <div className={boxClassName}>
+                {previewUrl && (
+                    <img
+                        className="file-upload-preview"
+                        src={previewUrl}
+                        alt="Selected preview"
+                    />
+                )}
 
-  return (
-    <div className="rm-field-group">
-      <span className="rm-field-label">{labelText}</span>
-      <div
-        className={`rm-file-box ${variant === "accent" ? "rm-file-box--accent" : ""}`}
-      >
-        {previewUrl && (
-          <img
-            src={previewUrl}
-            alt="Selected preview"
-            className="rm-file-preview"
-          />
-        )}
+                <label className="file-upload-button">
+                    {buttonText}
+                    <input
+                        className="file-hidden-input"
+                        type="file"
+                        accept={accept}
+                        onChange={manageFileChange}
+                    />
+                </label>
 
-        <button
-          type="button"
-          className="rm-file-trigger"
-          onClick={() => inputRef.current?.click()}
-        >
-          {buttonText}
-        </button>
+                <span className="file-upload-name">
+                    {file ? file.name : "No file selected"}
+                </span>
 
-        <input
-          ref={inputRef}
-          type="file"
-          accept={accept}
-          className="rm-file-hidden-input"
-          onChange={(event) => {
-            const selected = event.target.files?.[0] ?? null;
-            onFileSelect(selected);
-          }}
-        />
-
-        <span className="rm-file-name">
-          {file ? file.name : "No file selected"}
-        </span>
-
-        {hintText && <span className="rm-file-hint">{hintText}</span>}
-      </div>
-    </div>
-  );
+                {hintText && <span className="file-upload-hint">{hintText}</span>}
+            </div>
+            {error && <span className="field-error-message">{error}</span>}
+        </div>
+    )
 }
