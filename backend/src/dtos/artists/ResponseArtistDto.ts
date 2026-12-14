@@ -21,13 +21,13 @@ export const toResponseArtistDto = (artist: any): ResponseArtistDto => {
     name: artist.name,
     email: artist.email,
     bio: artist.bio ?? null,
-    avatarUrl: artist.avatarUrl ?? null,
+    avatarUrl: artist.profile_Picture ?? null,
     songs: Array.isArray(artist.songs)
         ? artist.songs.map((song: any) => ({
             id: song.id,
             title: song.title,
-            audioUrl: song.audioUrl,
-            coverUrl: song.coverUrl,
+            audioUrl: song.audio_Url,
+            coverUrl: song.cover_Url,
             genre: song.genre?.name,
         }))
         : undefined,

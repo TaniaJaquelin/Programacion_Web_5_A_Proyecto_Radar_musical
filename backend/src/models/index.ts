@@ -4,24 +4,24 @@ import MusicGenre from './MusicGenre';
 
 if (typeof User?.hasMany === 'function' && typeof Song?.belongsTo === 'function') {
   User.hasMany(Song, {
-    foreignKey: 'artistId',
+    foreignKey: 'user_id',
     as: 'songs',
   });
 
   Song.belongsTo(User, {
-    foreignKey: 'artistId',
+    foreignKey: 'user_id',
     as: 'artist',
   });
 }
 
 if (typeof MusicGenre?.hasMany === 'function' && typeof Song?.belongsTo === 'function') {
   MusicGenre.hasMany(Song, {
-    foreignKey: 'genreId',
+    foreignKey: 'music_genre',
     as: 'songs',
   });
 
   Song.belongsTo(MusicGenre, {
-    foreignKey: 'genreId',
+    foreignKey: 'music_genre',
     as: 'genre',
   });
 }
