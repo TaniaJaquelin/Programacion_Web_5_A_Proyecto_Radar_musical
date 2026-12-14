@@ -53,7 +53,7 @@ export const User = sequelize.define<IUser>(
       defaultValue: true,
     },
     refreshToken:{
-      type: DataTypes.STRING,
+      type: DataTypes.TEXT,
       defaultValue: null
     },
   },

@@ -4,6 +4,7 @@ import { hashPassword } from '../utils/password.util';
 import { comparePassword } from '../utils/password.util';
 import jwt from 'jsonwebtoken';
 import dotenv from "dotenv";
+import { UniqueConstraintError } from 'sequelize';
 
 dotenv.config();
 
@@ -49,8 +50,13 @@ export class AuthController {
 
             res.status(201).json({ message: "user created"});
         } catch (error) {
-            console.log("Error: ", error);
+            //to handle race conditions if two or more users try to register the same email (unique DB stop it)
+            if(error instanceof UniqueConstraintError){
+                return res.status(409).json({ message: "email is already registered" });
+            }
+            //or is an internal server error
             res.status(500).json({ message: "internal server error" });
+            console.log("Error: ", error);
         }
     }
 
@@ -65,6 +71,11 @@ export class AuthController {
                 return res.status(401).json({ message: "invalid credentials" });
             }
 
+            //we check if the account is inactive
+            if (!user.active) {
+                return res.status(403).json({ message: 'account is inactive' });
+            }
+
             //when the user log correctly, we create the token and refresh token
             const token = jwt.sign({user:user.id, name: user.name}, jwtSecret, {expiresIn: '1h'});
             const refreshToken = jwt.sign({user:user.id, agent: req.headers["user-agent"]}, refreshSecret, {expiresIn: '72h'});
@@ -73,7 +84,7 @@ export class AuthController {
             user.refreshToken = refreshToken;
             await user.save();
 
-            res.status(202).json({ message: "login successful" });
+            res.status(202).json({ message: "login successful", token, refreshToken});
         } catch (error) {
             console.log("Error: ", error);
             res.status(500).json({ message: "internal server error" });

@@ -22,7 +22,8 @@ describe('App testing', () => {
         expect(Server).toHaveBeenCalledTimes(1);
         expect(Server).toHaveBeenLastCalledWith({
             port: Number(process.env.PORT),
-            routes: expect.any(Function)
+            routes: expect.any(Function),
+            origin: String(process.env.ALLOW_ORIGIN)
         });
         expect(Server.prototype.start).toHaveBeenCalledTimes(1);
     });

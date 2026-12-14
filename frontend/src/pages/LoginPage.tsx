@@ -7,7 +7,7 @@ import AlertMessage from "../components/molecules/AlertMessage";
 import type { AlertState } from "../types/alert";
 import { Link, useNavigate } from "react-router-dom";
 
-function App() {
+function LoginPage() {
     const navigate = useNavigate();
 
     //creating login hooks
@@ -73,6 +73,20 @@ function App() {
             return;
         }
 
+        //save login token
+        const loginData = login.data as { token?: string } | undefined;
+
+        if (!loginData?.token) {
+            setAlert({
+                type: "error",
+                message: "Authentication token was not received"
+            });
+            return;
+        }
+
+        sessionStorage.setItem("authToken", loginData.token);
+
+
         setAlert({
             type: "success",
             message: login.message
@@ -135,4 +149,4 @@ function App() {
     )
 }
 
-export default App
+export default LoginPage

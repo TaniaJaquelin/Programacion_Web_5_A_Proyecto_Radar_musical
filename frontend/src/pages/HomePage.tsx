@@ -5,7 +5,7 @@ import { getArtists, type ArtistData } from "../components/artist/artist.service
 import AlertMessage from "../components/molecules/AlertMessage";
 import type { AlertState } from "../types/alert";
 import type { CatalogTrack } from "../types/catalog";
-import AudioPlayer from "../components/molecules/AudioPlayer";
+import Recommendations from "../components/recommendations/Recommendations";
 
 const GENRE_FILTERS = ["All", "Electronic", "Indie Rock", "Ambient", "Neo-Soul", "Synthwave", "Rock", "Pop"];
 
@@ -242,7 +242,7 @@ const manageSelectTrack = (track: CatalogTrack) => {
                             </div>
                         )}
                     </section>
-
+                     <Recommendations songId={currentTrack?.id ?? null} />
                     <section className="home-section">
                         <div className="home-section-header">
                             <h2>Artists Catalog</h2>

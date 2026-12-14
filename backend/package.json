@@ -1,5 +1,5 @@
 {
-  "name": "radar-musical-frontend",
+  "name": "radar-musical-backend",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -22,6 +22,7 @@
     "express": "^5.2.1",
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
     "mysql2": "^3.24.4",
     "sequelize": "^6.37.8"
   },
@@ -30,11 +31,13 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
     "@types/node": "^26.5.1",
     "@types/sequelize": "^4.28.20",
     "@vitest/coverage-v8": "^3.1.4",
     "nodemon": "^1.19.4",
     "tsx": "^4.23.13",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^3.1.4"
   }
 }

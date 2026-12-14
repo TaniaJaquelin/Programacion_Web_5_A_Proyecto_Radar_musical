@@ -1,6 +1,6 @@
 import express, { Router, type Express } from 'express';
 import cors from 'cors';
-
+import path from "node:path";
 // interface for the server options
 type ServerOptions = {
     port: number;
@@ -28,6 +28,11 @@ export class Server {
     public start(): void {
         this.server.use(cors({origin: this.origin}));
         this.server.use(express.json());
+        //serve uploaded files
+        this.server.use(
+            "/uploads",
+            express.static(path.resolve("uploads"))
+        );
         this.server.use('/api/v1', this.routes);
         this.server.listen(this.port, () => {
             console.log(`Server running on port ${this.port}`);
