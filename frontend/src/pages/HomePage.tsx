@@ -3,21 +3,30 @@ import { Link } from "react-router-dom";
 import "./HomePage.css";
 import { getArtists, type ArtistData } from "../components/artist/artist.service";
 import AlertMessage from "../components/molecules/AlertMessage";
+import AudioPlayer from "../components/molecules/AudioPlayer";
 import type { AlertState } from "../types/alert";
 import type { CatalogTrack } from "../types/catalog";
 import Recommendations from "../components/recommendations/Recommendations";
 
-const GENRE_FILTERS = ["All", "Electronic", "Indie Rock", "Ambient", "Neo-Soul", "Synthwave", "Rock", "Pop"];
+const DEFAULT_GENRE_FILTERS = ["All", "Electronic", "Indie Rock", "Ambient", "Neo-Soul", "Synthwave", "Rock", "Pop"];
 
 export default function HomePage() {
-    //creating catalog hooks
     const [artists, setArtists] = useState<ArtistData[]>([]);
     const [tracks, setTracks] = useState<CatalogTrack[]>([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedGenre, setSelectedGenre] = useState("All");
     const [currentTrack, setCurrentTrack] = useState<CatalogTrack | null>(null);
+    const [isPlaying, setIsPlaying] = useState(false);
     const [loading, setLoading] = useState(true);
     const [alert, setAlert] = useState<AlertState>(null);
+
+    const apiBase = import.meta.env.VITE_API_URL || "http://localhost:3000";
+    const resolveUrl = (rawUrl?: string | null) => {
+        if (!rawUrl) return "";
+        return rawUrl.startsWith("http")
+            ? rawUrl
+            : `${apiBase}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+    };
 
     useEffect(() => {
         const loadCatalog = async () => {
@@ -62,24 +71,25 @@ export default function HomePage() {
         loadCatalog();
     }, []);
 
-    //creating filter events
     const manageSearch = (inputText: string) => {
         setSearchQuery(inputText);
-    }
+    };
 
     const manageGenre = (genre: string) => {
         setSelectedGenre(genre);
-    }
-const [isPlaying, setIsPlaying] = useState(false);
+    };
 
-const manageSelectTrack = (track: CatalogTrack) => {
-    if (currentTrack?.id === track.id) {
-        setIsPlaying(!isPlaying);
-        return;
-    }
-    setCurrentTrack(track);
-    setIsPlaying(true);
-};
+    const manageSelectTrack = (track: CatalogTrack) => {
+        if (currentTrack?.id === track.id) {
+            setIsPlaying(!isPlaying);
+            return;
+        }
+        setCurrentTrack(track);
+        setIsPlaying(true);
+    };
+
+    const dynamicGenres = Array.from(new Set(tracks.map((track) => track.genre)));
+    const genreFilters = dynamicGenres.length > 0 ? ["All", ...dynamicGenres] : DEFAULT_GENRE_FILTERS;
 
     const normalizedSearch = searchQuery.trim().toLowerCase();
 
@@ -159,7 +169,7 @@ const manageSelectTrack = (track: CatalogTrack) => {
                     )}
 
                     <div className="home-filters">
-                        {GENRE_FILTERS.map((genre) => (
+                        {genreFilters.map((genre) => (
                             <button
                                 key={genre}
                                 type="button"
@@ -216,33 +226,40 @@ const manageSelectTrack = (track: CatalogTrack) => {
                             </div>
                         ) : (
                             <div className="home-grid">
-                                {filteredTracks.map((track) => (
-                                    <article key={track.id} className="catalog-card">
-                                        <div className="catalog-card-cover">
-                                            {track.coverUrl ? (
-                                                <img src={track.coverUrl} alt={track.title} />
-                                            ) : (
-                                                <span>{track.title.slice(0, 2).toUpperCase()}</span>
-                                            )}
-                                        </div>
-                                        <h3>{track.title}</h3>
-                                        <p className="catalog-card-subtitle">{track.artistName}</p>
-                                        <div className="catalog-card-footer">
-                                            <span className="catalog-badge">{track.genre}</span>
-                                            <button
-                                                type="button"
-                                                className="catalog-play-btn"
-                                                onClick={() => manageSelectTrack(track)}
-                                            >
-                                                Play
-                                            </button>
-                                        </div>
-                                    </article>
-                                ))}
+                                {filteredTracks.map((track) => {
+                                    const coverSrc = resolveUrl(track.coverUrl);
+                                    const isCurrentPlaying = currentTrack?.id === track.id && isPlaying;
+
+                                    return (
+                                        <article key={track.id} className="catalog-card">
+                                            <div className="catalog-card-cover">
+                                                {coverSrc ? (
+                                                    <img src={coverSrc} alt={track.title} />
+                                                ) : (
+                                                    <span>{track.title.slice(0, 2).toUpperCase()}</span>
+                                                )}
+                                            </div>
+                                            <h3>{track.title}</h3>
+                                            <p className="catalog-card-subtitle">{track.artistName}</p>
+                                            <div className="catalog-card-footer">
+                                                <span className="catalog-badge">{track.genre}</span>
+                                                <button
+                                                    type="button"
+                                                    className="catalog-play-btn"
+                                                    onClick={() => manageSelectTrack(track)}
+                                                >
+                                                    {isCurrentPlaying ? "Pause" : "Play"}
+                                                </button>
+                                            </div>
+                                        </article>
+                                    );
+                                })}
                             </div>
                         )}
                     </section>
-                     <Recommendations songId={currentTrack?.id ?? null} />
+
+                    <Recommendations songId={currentTrack?.id ?? null} />
+
                     <section className="home-section">
                         <div className="home-section-header">
                             <h2>Artists Catalog</h2>
@@ -257,32 +274,36 @@ const manageSelectTrack = (track: CatalogTrack) => {
                             </div>
                         ) : (
                             <div className="home-grid">
-                                {filteredArtists.map((artist) => (
-                                    <article key={artist.id} className="catalog-card">
-                                        <div className="catalog-card-cover">
-                                            {artist.avatarUrl ? (
-                                                <img src={artist.avatarUrl} alt={artist.name} />
-                                            ) : (
-                                                <span>{artist.name.slice(0, 2).toUpperCase()}</span>
-                                            )}
-                                        </div>
-                                        <h3>{artist.name}</h3>
-                                        <p className="catalog-card-subtitle">
-                                            {artist.bio || "Independent Artist"}
-                                        </p>
-                                        <div className="catalog-card-footer">
-                                            <span className="catalog-badge">
-                                                {artist.songs?.length ?? 0} tracks
-                                            </span>
-                                            <Link
-                                                to={`/artists/${artist.id}`}
-                                                className="catalog-play-btn"
-                                            >
-                                                Profile
-                                            </Link>
-                                        </div>
-                                    </article>
-                                ))}
+                                {filteredArtists.map((artist) => {
+                                    const avatarSrc = resolveUrl(artist.avatarUrl);
+
+                                    return (
+                                        <article key={artist.id} className="catalog-card">
+                                            <div className="catalog-card-cover">
+                                                {avatarSrc ? (
+                                                    <img src={avatarSrc} alt={artist.name} />
+                                                ) : (
+                                                    <span>{artist.name.slice(0, 2).toUpperCase()}</span>
+                                                )}
+                                            </div>
+                                            <h3>{artist.name}</h3>
+                                            <p className="catalog-card-subtitle">
+                                                {artist.bio || "Independent Artist"}
+                                            </p>
+                                            <div className="catalog-card-footer">
+                                                <span className="catalog-badge">
+                                                    {artist.songs?.length ?? 0} tracks
+                                                </span>
+                                                <Link
+                                                    to={`/artists/${artist.id}`}
+                                                    className="catalog-play-btn"
+                                                >
+                                                    Profile
+                                                </Link>
+                                            </div>
+                                        </article>
+                                    );
+                                })}
                             </div>
                         )}
                     </section>
@@ -290,13 +311,13 @@ const manageSelectTrack = (track: CatalogTrack) => {
             </div>
 
             <AudioPlayer
-    tracks={filteredTracks}
-    currentTrack={currentTrack}
-    isPlaying={isPlaying}
-    onSelectTrack={setCurrentTrack}
-    onTogglePlay={setIsPlaying}
-    onError={(msg) => setAlert({ type: "warning", message: msg })}
-/>
+                tracks={filteredTracks}
+                currentTrack={currentTrack}
+                isPlaying={isPlaying}
+                onSelectTrack={setCurrentTrack}
+                onTogglePlay={setIsPlaying}
+                onError={(msg) => setAlert({ type: "warning", message: msg })}
+            />
         </>
-    )
+    );
 }
