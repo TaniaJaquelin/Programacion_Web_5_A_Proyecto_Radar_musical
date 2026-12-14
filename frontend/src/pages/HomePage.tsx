@@ -5,6 +5,7 @@ import { getArtists, type ArtistData } from "../components/artist/artist.service
 import AlertMessage from "../components/molecules/AlertMessage";
 import type { AlertState } from "../types/alert";
 import type { CatalogTrack } from "../types/catalog";
+import AudioPlayer from "../components/molecules/AudioPlayer";
 
 const GENRE_FILTERS = ["All", "Electronic", "Indie Rock", "Ambient", "Neo-Soul", "Synthwave", "Rock", "Pop"];
 
@@ -69,10 +70,16 @@ export default function HomePage() {
     const manageGenre = (genre: string) => {
         setSelectedGenre(genre);
     }
+const [isPlaying, setIsPlaying] = useState(false);
 
-    const manageSelectTrack = (track: CatalogTrack) => {
-        setCurrentTrack(track);
+const manageSelectTrack = (track: CatalogTrack) => {
+    if (currentTrack?.id === track.id) {
+        setIsPlaying(!isPlaying);
+        return;
     }
+    setCurrentTrack(track);
+    setIsPlaying(true);
+};
 
     const normalizedSearch = searchQuery.trim().toLowerCase();
 
@@ -282,41 +289,14 @@ export default function HomePage() {
                 </main>
             </div>
 
-            <footer className="home-player-bar">
-                <div className="player-now-playing">
-                    <div className="player-mini-cover">
-                        {currentTrack?.coverUrl ? (
-                            <img src={currentTrack.coverUrl} alt={currentTrack.title} />
-                        ) : (
-                            <span>{currentTrack ? currentTrack.title.slice(0, 2).toUpperCase() : "RM"}</span>
-                        )}
-                    </div>
-                    <div className="player-track-info">
-                        <h4>{currentTrack ? currentTrack.title : "Select a track"}</h4>
-                        <p>{currentTrack ? currentTrack.artistName : "No track selected"}</p>
-                    </div>
-                </div>
-
-                <div className="player-center-controls">
-                    <div className="player-buttons-row">
-                        <button type="button" className="player-icon-btn">Prev</button>
-                        <button type="button" className="player-icon-btn player-icon-btn-primary">Play</button>
-                        <button type="button" className="player-icon-btn">Next</button>
-                    </div>
-                    <div className="player-progress-row">
-                        <span>00:00</span>
-                        <div className="player-progress-track">
-                            <div className="player-progress-fill"></div>
-                        </div>
-                        <span>00:00</span>
-                    </div>
-                </div>
-
-                <div className="player-volume-area">
-                    <span>Vol</span>
-                    <div className="player-volume-bar"></div>
-                </div>
-            </footer>
+            <AudioPlayer
+    tracks={filteredTracks}
+    currentTrack={currentTrack}
+    isPlaying={isPlaying}
+    onSelectTrack={setCurrentTrack}
+    onTogglePlay={setIsPlaying}
+    onError={(msg) => setAlert({ type: "warning", message: msg })}
+/>
         </>
     )
 }

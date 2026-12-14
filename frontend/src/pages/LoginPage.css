@@ -12,31 +12,40 @@ body {
     min-height: 100vh;
 }
 
+.login-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 16px;
+    box-sizing: border-box;
+}
+
 h1 {
     text-align: center;
 }
 
-p{
+p {
     text-align: center;
     padding: 5px;
 }
 
-a{
+a {
     text-decoration: none;
     color: #7c3aed;
 }
 
-a:hover{
+a:hover {
     color: #3b82f6;
 }
 
 .sign-in-area {
     background-color: #1F1F23;
-
     width: 300px;
     min-height: 500px;
     height: auto;
-
     border-radius: 10px;
     padding: 40px 30px;
 }
@@ -49,11 +58,8 @@ a:hover{
     margin-right: auto;
 }
 
-.form-container{
+.form-container {
     padding-top: 30px;
-
     display: flex;
     flex-direction: column;
 }
-
-

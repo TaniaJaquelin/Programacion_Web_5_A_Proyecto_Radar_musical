@@ -496,3 +496,14 @@
         display: none;
     }
 }
+
+.player-range {
+    flex: 1;
+    accent-color: #3B82F6;
+    cursor: pointer;
+}
+
+.player-volume-range {
+    width: 80px;
+    accent-color: #7C3AED;
+}
