@@ -1,4 +1,3 @@
-
 /*artist page*/
 .artist-page {
     position: fixed;
@@ -159,7 +158,6 @@
     font-size: 14px;
 }
 
-
 /*artist menu*/
 .artist-sidebar .artist-active {
     display: block;
@@ -241,7 +239,6 @@
     max-width: 100%;
 }
 
-
 /*artist preview*/
 .artist-result-content {
     display: flex;
@@ -272,4 +269,30 @@
 .artist-result-info {
     flex: 1;
     min-width: 0;
+}
+
+/*sidebar layout*/
+.artist-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.artist-page .home-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+    .artist-layout {
+        flex-direction: column;
+    }
+
+    .artist-page .home-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        align-self: stretch;
+    }
 }
