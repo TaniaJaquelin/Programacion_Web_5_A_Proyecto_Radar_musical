@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./UploadMusicPage.css";
@@ -22,6 +21,7 @@ export default function UploadMusicPage() {
     //save music genres
     const [genreOptions, setGenreOptions] = useState<SelectOption[]>([]);
     const [loadingGenres, setLoadingGenres] = useState(true);
+    const [alert, setAlert] = useState<AlertState>(null);
 
     //load genres from backend
     useEffect(() => {
@@ -75,7 +75,7 @@ export default function UploadMusicPage() {
     const [genreError, setGenreError] = useState("");
     const [audioError, setAudioError] = useState("");
     const [coverError, setCoverError] = useState("");
-    const [alert, setAlert] = useState<AlertState>(null);
+    
 
     //upload status
     const [sending, setSending] = useState(false);
