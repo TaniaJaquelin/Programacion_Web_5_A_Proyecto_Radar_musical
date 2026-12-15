@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./UploadMusicPage.css";
 import LabelInput from "../components/molecules/LabelInput";
 import LabelSelect from "../components/molecules/LabelSelect";
@@ -11,8 +11,7 @@ import type { AlertState } from "../types/alert";
 import type { SelectOption } from "../types/forms";
 import { getMusicGenres, uploadSong } from "../services/songs.service";
 import axios from "axios";
-
-
+import Sidebar from "../components/organisms/Sidebar";
 
 export default function UploadMusicPage() {
     const navigate = useNavigate();
@@ -75,7 +74,7 @@ export default function UploadMusicPage() {
     const [genreError, setGenreError] = useState("");
     const [audioError, setAudioError] = useState("");
     const [coverError, setCoverError] = useState("");
-    
+
 
     //upload status
     const [sending, setSending] = useState(false);
@@ -207,117 +206,106 @@ export default function UploadMusicPage() {
     }
 
     return (
-        <section className="upload-container">
-            <div className="upload-area">
-                <header className="upload-header">
-                    <Link to="/artists" className="upload-brand">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="#7C3AED" strokeWidth="2.2" />
-                            <circle cx="12" cy="12" r="4" fill="#3B82F6" />
-                        </svg>
-                        <h1>Radar Musical</h1>
-                    </Link>
+        <div className="upload-layout">
+            <Sidebar/>
+            <section className="upload-container">
+                <div className="upload-area">
 
-                    <nav className="upload-nav">
-                        <Link to="/artists" className="upload-nav-link">Artists</Link>
-                        <Link to="/profile/edit" className="upload-nav-link">Edit Profile</Link>
-                    </nav>
-                </header>
+                    <h2 className="upload-subtitle">Upload New Track</h2>
 
-                <h2 className="upload-subtitle">Upload New Track</h2>
-
-                {alert && (
-                    <AlertMessage
-                        type={alert.type}
-                        message={alert.message}
-                        onClose={() => setAlert(null)}
-                    />
-                )}
-
-                <form className="form-container" onSubmit={sendForm} noValidate>
-                    <div className="upload-columns">
-                        <div className="upload-left-column">
-                            <FileUploadField
-                                labelText="Cover Artwork"
-                                buttonText="Choose Cover Image"
-                                accept="image/png,image/jpeg,image/webp"
-                                hintText="PNG, JPG or WEBP (max 5 MB)"
-                                variant="accent"
-                                showImagePreview
-                                file={coverFile}
-                                error={coverError}
-                                fnOnChange={manageCoverFile}
-                            />
-
-                            <FileUploadField
-                                labelText="Audio File (MP3) *"
-                                buttonText="Select Audio Track"
-                                accept="audio/mpeg,audio/mp3,audio/*"
-                                hintText="MP3 format up to 15 MB"
-                                file={audioFile}
-                                error={audioError}
-                                fnOnChange={manageAudioFile}
-                            />
-                        </div>
-
-                        <div className="upload-right-column">
-                            <LabelInput
-                                labelText="Track Title *"
-                                inputType="text"
-                                placeHolder="Enter track title"
-                                value={title}
-                                error={titleError}
-                                fnOnChange={manageTitle}
-                            />
-
-                            
-                            <LabelSelect
-                                labelText="Music Genre *"
-                                placeholder={
-                                    loadingGenres
-                                        ? "Loading genres..."
-                                        : genreOptions.length === 0
-                                            ? "No genres available"
-                                            : "Select a genre"
-                                }
-                                options={genreOptions}
-                                value={genre}
-                                error={genreError}
-                                fnOnChange={manageGenre}
-                            />
-
-
-                            <LabelTextArea
-                                labelText="Track Description / Credits"
-                                placeHolder="Tell listeners about this release, collaborators or lyrics..."
-                                value={description}
-                                rows={5}
-                                fnOnChange={manageDescription}
-                            />
-                        </div>
-                    </div>
-
-                    <div className="upload-buttons-row">
-                        <button
-                            type="button"
-                            className="secondary-button"
-                            onClick={() => navigate("/artists")}
-                        >
-                            Back
-                        </button>
-                       
-                        <Button
-                            buttonType="submit"
-                            buttonText={sending ? "Publishing..." : "Publish"}
-                            disabled={
-                                sending ||
-                                loadingGenres ||
-                                genreOptions.length === 0
-                            }
+                    {alert && (
+                        <AlertMessage
+                            type={alert.type}
+                            message={alert.message}
+                            onClose={() => setAlert(null)}
                         />
-                    </div>
-                </form>
-            </div>
-        </section>
+                    )}
+
+                    <form className="form-container" onSubmit={sendForm} noValidate>
+                        <div className="upload-columns">
+                            <div className="upload-left-column">
+                                <FileUploadField
+                                    labelText="Cover Artwork"
+                                    buttonText="Choose Cover Image"
+                                    accept="image/png,image/jpeg,image/webp"
+                                    hintText="PNG, JPG or WEBP (max 5 MB)"
+                                    variant="accent"
+                                    showImagePreview
+                                    file={coverFile}
+                                    error={coverError}
+                                    fnOnChange={manageCoverFile}
+                                />
+
+                                <FileUploadField
+                                    labelText="Audio File (MP3) *"
+                                    buttonText="Select Audio Track"
+                                    accept="audio/mpeg,audio/mp3,audio/*"
+                                    hintText="MP3 format up to 15 MB"
+                                    file={audioFile}
+                                    error={audioError}
+                                    fnOnChange={manageAudioFile}
+                                />
+                            </div>
+
+                            <div className="upload-right-column">
+                                <LabelInput
+                                    labelText="Track Title *"
+                                    inputType="text"
+                                    placeHolder="Enter track title"
+                                    value={title}
+                                    error={titleError}
+                                    fnOnChange={manageTitle}
+                                />
+
+
+                                <LabelSelect
+                                    labelText="Music Genre *"
+                                    placeholder={
+                                        loadingGenres
+                                            ? "Loading genres..."
+                                            : genreOptions.length === 0
+                                                ? "No genres available"
+                                                : "Select a genre"
+                                    }
+                                    options={genreOptions}
+                                    value={genre}
+                                    error={genreError}
+                                    fnOnChange={manageGenre}
+                                />
+
+
+                                <LabelTextArea
+                                    labelText="Track Description / Credits"
+                                    placeHolder="Tell listeners about this release, collaborators or lyrics..."
+                                    value={description}
+                                    rows={5}
+                                    fnOnChange={manageDescription}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="upload-buttons-row">
+                            <button
+                                type="button"
+                                className="secondary-button"
+                                onClick={() => navigate("/artists")}
+                            >
+                                Back
+                            </button>
+
+                            <Button
+                                buttonType="submit"
+                                buttonText={sending ? "Publishing..." : "Publish"}
+                                disabled={
+                                    sending ||
+                                    loadingGenres ||
+                                    genreOptions.length === 0
+                                }
+                            />
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
     )
 }
