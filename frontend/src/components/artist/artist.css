@@ -240,3 +240,36 @@
     margin-top: 10px;
     max-width: 100%;
 }
+
+
+/*artist preview*/
+.artist-result-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.artist-result-avatar {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    background-color: #7c3aed;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.artist-result-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.artist-result-info {
+    flex: 1;
+    min-width: 0;
+}

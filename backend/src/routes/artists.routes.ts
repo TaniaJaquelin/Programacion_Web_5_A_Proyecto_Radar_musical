@@ -1,3 +1,6 @@
+import { AuthMiddleware } from "../middlewares/auth.middleware";
+import { AvatarController } from "../controllers/avatar.controller";
+import { receiveAvatar } from "../middlewares/avatar.middleware";
 import { Router } from 'express';
 import { ArtistsController } from '../controllers/artists.controller';
 
@@ -8,6 +11,14 @@ export class ArtistsRoutes {
 
         router.get('/', artistsController.getAllArtists);
         router.get('/:id', artistsController.getArtistById);
+        //update artist avatar
+        router.patch(
+            "/me/avatar",
+            AuthMiddleware.authenticate,
+            AuthMiddleware.authorizeRoles("artist"),
+            receiveAvatar,
+            new AvatarController().updateAvatar
+        );
 
         return router;
     }

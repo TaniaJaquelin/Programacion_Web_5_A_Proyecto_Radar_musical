@@ -130,17 +130,33 @@ function Artist() {
                                 }
                             />
 
-                            <p>{filteredArtists.length} artists found</p>
-
+                            <p>{filteredArtists.length} artists found</p>                            
                             {filteredArtists.map((item) => (
                                 <Link
                                     key={item.id}
                                     to={`/artists/${item.id}`}
                                     className="artist-result"
                                 >
-                                    <h3>{item.name}</h3>
-                                    <p>{item.bio || "Independent artist"}</p>
-                                    <span>View profile</span>
+                                    <div className="artist-result-content">
+                                        <div className="artist-result-avatar">
+                                            {item.avatarUrl ? (
+                                                <img
+                                                    src={item.avatarUrl}
+                                                    alt={item.name}
+                                                />
+                                            ) : (
+                                                <span>
+                                                    {item.name.charAt(0).toUpperCase()}
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        <div className="artist-result-info">
+                                            <h3>{item.name}</h3>
+                                            <p>{item.bio || "Independent artist"}</p>
+                                            <span>View profile</span>
+                                        </div>
+                                    </div>
                                 </Link>
                             ))}
 
