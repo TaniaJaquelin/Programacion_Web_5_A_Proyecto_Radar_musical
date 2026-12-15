@@ -18,7 +18,7 @@ export class ExternalMusicController {
       }
 
       const rawLimit = Number(req.query.limit);
-      const limit = !Number.isNaN(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 50) : 10;
+      const limit = !Number.isNaN(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 10) : 5;
 
       const tracks = await this.externalMusicService.searchTracks(query, limit);
       res.status(200).json(tracks);
@@ -43,7 +43,7 @@ export class ExternalMusicController {
       }
 
       const rawLimit = Number(req.query.limit);
-      const limit = !Number.isNaN(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 50) : 10;
+      const limit = !Number.isNaN(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 10) : 5;
 
       const artists = await this.externalMusicService.searchArtists(query, limit);
       res.status(200).json(artists);

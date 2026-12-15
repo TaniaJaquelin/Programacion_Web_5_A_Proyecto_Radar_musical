@@ -30,3 +30,18 @@ GET http://localhost:3000/api/v1/external/tracks?q=daft%20punk&limit=5
 
 ### search external artists (Spotify)
 GET http://localhost:3000/api/v1/external/artists?q=soda%20stereo&limit=5
+
+### similar local artists by genre
+GET http://localhost:3000/api/v1/artists/similar?genres=indie%20rock,rock%20en%20espanol
+
+
+
+
+### seraching genre of commercial atists
+GET http://localhost:3000/api/v1/external/artists?q=daft%20punk&limit=3
+
+### seraching genre of commercial atists
+GET http://localhost:3000/api/v1/external/artists?q=radiohead&limit=3
+
+### seraching genre of commercial atists
+GET http://localhost:3000/api/v1/external/artists?q=bad%20bunny&limit=3

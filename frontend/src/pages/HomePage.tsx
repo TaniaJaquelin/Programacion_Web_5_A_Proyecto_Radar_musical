@@ -8,6 +8,8 @@ import type { AlertState } from "../types/alert";
 import type { CatalogTrack } from "../types/catalog";
 import Recommendations from "../components/recommendations/Recommendations";
 import Sidebar from "../components/organisms/Sidebar";
+import { searchExternalArtists, getSimilarLocalArtists, type ExternalArtist } from "../services/externalMusic.service";
+import SimilarLocalArtists from "../components/organisms/SimilarLocalArtists";
 
 const DEFAULT_GENRE_FILTERS = ["All", "Electronic", "Indie Rock", "Ambient", "Neo-Soul", "Synthwave", "Rock", "Pop"];
 
@@ -20,6 +22,13 @@ export default function HomePage() {
     const [isPlaying, setIsPlaying] = useState(false);
     const [loading, setLoading] = useState(true);
     const [alert, setAlert] = useState<AlertState>(null);
+
+    const [externalResults, setExternalResults] = useState<ExternalArtist[]>([]);
+    const [selectedCommercial, setSelectedCommercial] = useState<ExternalArtist | null>(null);
+    const [similarArtists, setSimilarArtists] = useState<ArtistData[]>([]);
+    const [loadingSimilar, setLoadingSimilar] = useState(false);
+    const [similarMessage, setSimilarMessage] = useState("");
+    const [manualGenre, setManualGenre] = useState("");
 
     const apiBase = import.meta.env.VITE_API_URL || "http://localhost:3000";
     const resolveUrl = (rawUrl?: string | null) => {
@@ -89,6 +98,74 @@ export default function HomePage() {
         setIsPlaying(true);
     };
 
+    //search famous artists in Spotify
+    const manageExternalSearch = async () => {
+        const text = searchQuery.trim();
+        if (!text) return;
+
+        setSelectedCommercial(null);
+        setSimilarArtists([]);
+        setSimilarMessage("");
+
+        try {
+            const results = await searchExternalArtists(text);
+            setExternalResults(results);
+
+            if (results.length === 0) {
+                setAlert({ type: "warning", message: "No famous artists found" });
+            }
+        } catch (error) {
+            console.log(error);
+            setAlert({
+                type: "error",
+                message: "Could not search famous artists right now"
+            });
+        }
+    }
+
+    //find local artists with the genre of the famous artist
+    const manageSelectCommercial = async (artist: ExternalArtist) => {
+        setSelectedCommercial(artist);
+        setSimilarArtists([]);
+        setSimilarMessage("");
+        setManualGenre("");
+
+        //if spotify does not send genres, the user choose one
+        if (artist.genres.length === 0) {
+            return;
+        }
+
+        setLoadingSimilar(true);
+
+        try {
+            const artists = await getSimilarLocalArtists(artist.genres);
+            setSimilarArtists(artists);
+        } catch (error) {
+            console.log(error);
+            setSimilarMessage("Could not load similar local artists");
+        } finally {
+            setLoadingSimilar(false);
+        }
+    }
+
+    //find local artists using a genre chosen by the user
+    const manageManualGenre = async (genre: string) => {
+        setManualGenre(genre);
+        setSimilarArtists([]);
+        setSimilarMessage("");
+        setLoadingSimilar(true);
+
+        try {
+            const artists = await getSimilarLocalArtists([genre]);
+            setSimilarArtists(artists);
+        } catch (error) {
+            console.log(error);
+            setSimilarMessage("Could not load similar local artists");
+        } finally {
+            setLoadingSimilar(false);
+        }
+    }
+
     const dynamicGenres = Array.from(new Set(tracks.map((track) => track.genre)));
     const genreFilters = dynamicGenres.length > 0 ? ["All", ...dynamicGenres] : DEFAULT_GENRE_FILTERS;
 
@@ -129,9 +206,12 @@ export default function HomePage() {
                         <input
                             className="home-search-input"
                             type="text"
-                            placeholder="Search artists, tracks..."
+                            placeholder="Search artists, tracks... (press Enter to search famous artists)"
                             value={searchQuery}
                             onChange={(evento) => manageSearch(evento.target.value)}
+                            onKeyDown={(evento) => {
+                                if (evento.key === "Enter") manageExternalSearch();
+                            }}
                         />
                     </header>
 
@@ -186,6 +266,79 @@ export default function HomePage() {
                             </Link>
                         </div>
                     </section>
+
+                    {externalResults.length > 0 && (
+                        <section className="home-section">
+                            <div className="home-section-header">
+                                <h2>Famous Artists</h2>
+                                <span className="home-section-count">{externalResults.length} results</span>
+                            </div>
+                            <div className="home-grid">
+                                {externalResults.map((artist) => (
+                                    <article key={artist.id} className="catalog-card">
+                                        <div className="catalog-card-cover">
+                                            {artist.imageUrl ? (
+                                                <img src={artist.imageUrl} alt={artist.name} />
+                                            ) : (
+                                                <span>{artist.name.toUpperCase()}</span>
+                                            )}
+                                        </div>
+                                        <h3>{artist.name}</h3>
+                                        <p className="catalog-card-subtitle">
+                                            {artist.genres.slice(0, 2).join(", ") || "No genres available"}
+                                        </p>
+                                        <div className="catalog-card-footer">
+                                            <button
+                                                type="button"
+                                                className="catalog-play-btn"
+                                                onClick={() => manageSelectCommercial(artist)}
+                                            >
+                                                Find similar
+                                            </button>
+                                        </div>
+                                    </article>
+                                ))}
+                            </div>
+                        </section>
+                    )}
+
+                    {selectedCommercial && selectedCommercial.genres.length === 0 && (
+                        <section className="home-section">
+                            <div className="home-section-header">
+                                <h2>Choose a genre for {selectedCommercial.name}</h2>
+                            </div>
+                            <p className="catalog-card-subtitle">
+                                Spotify no longer shares artist genres, so pick the style you want to explore:
+                            </p>
+                            <div className="home-filters">
+                                {genreFilters
+                                    .filter((genre) => genre !== "All")
+                                    .map((genre) => (
+                                        <button
+                                            key={genre}
+                                            type="button"
+                                            className={
+                                                manualGenre === genre
+                                                    ? "home-filter-btn home-filter-btn-active"
+                                                    : "home-filter-btn"
+                                            }
+                                            onClick={() => manageManualGenre(genre)}
+                                        >
+                                            {genre}
+                                        </button>
+                                    ))}
+                            </div>
+                        </section>
+                    )}
+
+                    {selectedCommercial && (selectedCommercial.genres.length > 0 || manualGenre) && (
+                        <SimilarLocalArtists
+                            commercialArtistName={selectedCommercial.name}
+                            artists={similarArtists}
+                            loading={loadingSimilar}
+                            message={similarMessage}
+                        />
+                    )}
 
                     <section className="home-section">
                         <div className="home-section-header">

@@ -417,3 +417,9 @@
     width: 80px;
     accent-color: #7C3AED;
 }
+
+.similar-section {
+    border: 1px solid #7C3AED;
+    border-radius: 16px;
+    padding: 20px;
+}
