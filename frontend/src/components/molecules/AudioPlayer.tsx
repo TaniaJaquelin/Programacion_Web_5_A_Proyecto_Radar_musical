@@ -31,15 +31,49 @@ export default function AudioPlayer({
     const [volume, setVolume] = useState(0.8);
 
     const apiBase = import.meta.env.VITE_API_URL || "http://localhost:3000";
-    const rawUrl = currentTrack?.audioUrl || "";
-    const src = !rawUrl ? "" : rawUrl.startsWith("http") ? rawUrl : `${apiBase}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+    const resolveUrl = (url?: string) => {
+        if (!url) return "";
+        return url.startsWith("http") ? url : `${apiBase}${url.startsWith("/") ? "" : "/"}${url}`;
+    };
+
+    const src = resolveUrl(currentTrack?.audioUrl);
+    const coverSrc = resolveUrl(currentTrack?.coverUrl);
+
     const onTogglePlayRef = useRef(onTogglePlay);
     const onErrorRef = useRef(onError);
 
-useEffect(() => {
-    onTogglePlayRef.current = onTogglePlay;
-    onErrorRef.current = onError;
-}, [onTogglePlay, onError]);
+    useEffect(() => {
+        onTogglePlayRef.current = onTogglePlay;
+        onErrorRef.current = onError;
+    }, [onTogglePlay, onError]);
+
+    useEffect(() => {
+        if (audioRef.current) {
+            audioRef.current.volume = volume;
+        }
+    }, [volume]);
+
+    useEffect(() => {
+        const audio = audioRef.current;
+        if (!audio) return;
+
+        if (!src) {
+            audio.pause();
+            if (isPlaying) {
+                onTogglePlayRef.current(false);
+            }
+            return;
+        }
+
+        if (isPlaying) {
+            audio.play().catch(() => {
+                onTogglePlayRef.current(false);
+                onErrorRef.current("Could not play this audio file");
+            });
+        } else {
+            audio.pause();
+        }
+    }, [isPlaying, src]);
 
     const changeTrack = (step: number) => {
         if (!tracks.length) return;
@@ -59,7 +93,7 @@ useEffect(() => {
         <footer className="home-player-bar">
             <audio
                 ref={audioRef}
-                src={src}
+                src={src || undefined}
                 onTimeUpdate={() => setTime(audioRef.current?.currentTime || 0)}
                 onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
                 onEnded={() => changeTrack(1)}
@@ -67,8 +101,8 @@ useEffect(() => {
 
             <div className="player-now-playing">
                 <div className="player-mini-cover">
-                    {currentTrack?.coverUrl
-                        ? <img src={currentTrack.coverUrl} alt={currentTrack.title} />
+                    {coverSrc
+                        ? <img src={coverSrc} alt={currentTrack?.title || "Cover"} />
                         : (currentTrack?.title.slice(0, 2).toUpperCase() || "RM")}
                 </div>
                 <div className="player-track-info">
