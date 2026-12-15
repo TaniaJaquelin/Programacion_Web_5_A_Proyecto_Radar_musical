@@ -12,6 +12,7 @@ import Button from "../components/atoms/Button";
 import type { AlertState } from "../types/alert";
 import type { SelectOption } from "../types/forms";
 import { uploadArtistAvatar } from "../services/avatar.service";
+import Sidebar from "../components/organisms/Sidebar";
 
 const ROLE_OPTIONS: SelectOption[] = [
     { value: "artist", label: "Artist" },
@@ -144,88 +145,95 @@ export default function EditProfilePage() {
     }
 
     return (
-        <section className="profile-container">
-            <div className="profile-area">
-                <header className="profile-header">
-                    <h1>Edit Profile</h1>
-                    <Link to="/upload" className="upload-nav-link">Upload Music</Link>
-                </header>
+        <div className="profile-layout">
+            <Sidebar />
 
-                {alert && (
-                    <AlertMessage
-                        type={alert.type}
-                        message={alert.message}
-                        onClose={() => setAlert(null)}
-                    />
-                )}
+            <section className="profile-container">
+                <div className="profile-area">
+                    <header className="profile-header">
+                        <h1>Edit Profile</h1>
+                        <Link to="/upload" className="upload-nav-link">
+                            Upload Music
+                        </Link>
+                    </header>
 
-                <form className="form-container" onSubmit={sendForm} noValidate>
-                    <div className="profile-columns">
-                        <div className="profile-avatar-column">
-                            <FileUploadField
-                                labelText="Profile Picture"
-                                buttonText="Upload Avatar"
-                                accept="image/png,image/jpeg"
-                                hintText="Square image recommended"
-                                showImagePreview
-                                file={avatarFile}
-                                fnOnChange={manageAvatarFile}
-                            />
-                        </div>
-
-                        <div className="profile-fields-column">
-                            <LabelInput
-                                labelText="Display Name *"
-                                inputType="text"
-                                placeHolder="Artist or listener name"
-                                value={name}
-                                error={nameError}
-                                fnOnChange={manageName}
-                            />
-
-                            <LabelInput
-                                labelText="Contact Email *"
-                                inputType="email"
-                                placeHolder="you@example.com"
-                                value={email}
-                                error={emailError}
-                                fnOnChange={manageEmail}
-                            />
-
-                            <LabelSelect
-                                labelText="Account Role *"
-                                options={ROLE_OPTIONS}
-                                value={role}
-                                error={roleError}
-                                fnOnChange={manageRole}
-                            />
-
-                            <LabelTextArea
-                                labelText="Biography"
-                                placeHolder="Share your musical style, influences or location..."
-                                value={bio}
-                                rows={4}
-                                fnOnChange={manageBio}
-                            />
-                        </div>
-                    </div>
-
-                    <div className="upload-buttons-row">
-                        <button
-                            type="button"
-                            className="secondary-button"
-                            onClick={() => navigate("/artists")}
-                        >
-                            Cancel
-                        </button>
-                        <Button
-                            buttonType="submit"
-                            buttonText={sending ? "Saving..." : "Save Profile Picture"}
-                            disabled={sending}
+                    {alert && (
+                        <AlertMessage
+                            type={alert.type}
+                            message={alert.message}
+                            onClose={() => setAlert(null)}
                         />
-                    </div>
-                </form>
-            </div>
-        </section>
+                    )}
+
+                    <form className="form-container" onSubmit={sendForm} noValidate>
+                        <div className="profile-columns">
+                            <div className="profile-avatar-column">
+                                <FileUploadField
+                                    labelText="Profile Picture"
+                                    buttonText="Upload Avatar"
+                                    accept="image/png,image/jpeg"
+                                    hintText="Square image recommended"
+                                    showImagePreview
+                                    file={avatarFile}
+                                    fnOnChange={manageAvatarFile}
+                                />
+                            </div>
+
+                            <div className="profile-fields-column">
+                                <LabelInput
+                                    labelText="Display Name *"
+                                    inputType="text"
+                                    placeHolder="Artist or listener name"
+                                    value={name}
+                                    error={nameError}
+                                    fnOnChange={manageName}
+                                />
+
+                                <LabelInput
+                                    labelText="Contact Email *"
+                                    inputType="email"
+                                    placeHolder="you@example.com"
+                                    value={email}
+                                    error={emailError}
+                                    fnOnChange={manageEmail}
+                                />
+
+                                <LabelSelect
+                                    labelText="Account Role *"
+                                    options={ROLE_OPTIONS}
+                                    value={role}
+                                    error={roleError}
+                                    fnOnChange={manageRole}
+                                />
+
+                                <LabelTextArea
+                                    labelText="Biography"
+                                    placeHolder="Share your musical style, influences or location..."
+                                    value={bio}
+                                    rows={4}
+                                    fnOnChange={manageBio}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="upload-buttons-row">
+                            <button
+                                type="button"
+                                className="secondary-button"
+                                onClick={() => navigate("/artists")}
+                            >
+                                Cancel
+                            </button>
+
+                            <Button
+                                buttonType="submit"
+                                buttonText={sending ? "Saving..." : "Save Profile Picture"}
+                                disabled={sending}
+                            />
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
     )
 }

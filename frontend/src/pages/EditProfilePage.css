@@ -64,3 +64,36 @@
         width: 100%;
     }
 }
+
+/*sidebar layout*/
+.profile-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #121212;
+}
+
+.profile-layout .profile-container {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+}
+
+.profile-layout .home-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+    .profile-layout {
+        flex-direction: column;
+    }
+
+    .profile-layout .home-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        align-self: stretch;
+    }
+}
