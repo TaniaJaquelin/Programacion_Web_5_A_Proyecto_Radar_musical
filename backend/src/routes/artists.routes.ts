@@ -10,6 +10,7 @@ export class ArtistsRoutes {
         const artistsController = new ArtistsController();
 
         router.get('/', artistsController.getAllArtists);
+        router.get('/similar', artistsController.getSimilarArtists);
         router.get('/:id', artistsController.getArtistById);
         //update artist avatar
         router.patch(
