@@ -258,7 +258,10 @@ export default function HomePage() {
                         )}
                     </section>
 
-                    <Recommendations songId={currentTrack?.id ?? null} />
+                    <Recommendations
+                        key={currentTrack?.id ?? "none"}
+                        songId={currentTrack?.id ?? null}
+                    />
 
                     <section className="home-section">
                         <div className="home-section-header">

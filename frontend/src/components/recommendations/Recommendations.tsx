@@ -11,52 +11,45 @@ type Props = {
 
 export default function Recommendations({ songId }: Props) {
 
+    
     //creating recommendation hooks
     const [data, setData] = useState<RecommendationsData | null>(null);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(songId !== null);
     const [message, setMessage] = useState("");
 
     //load recommendations
     useEffect(() => {
         if (songId === null) {
-            setData(null);
-            setMessage("");
-            setLoading(false);
             return;
         }
 
         let active = true;
 
-        const loadRecommendations = async () => {
-            setLoading(true);
-            setMessage("");
-            setData(null);
-
-            try {
-                const result = await getRecommendations(songId);
-
+        getRecommendations(songId)
+            .then((result) => {
                 if (active) {
                     setData(result);
                 }
-            } catch (error) {
+            })
+            .catch((error) => {
                 console.log(error);
 
                 if (active) {
                     setMessage("Could not load recommendations");
                 }
-            } finally {
+            })
+            .finally(() => {
                 if (active) {
                     setLoading(false);
                 }
-            }
-        };
-
-        loadRecommendations();
+            });
 
         return () => {
             active = false;
         };
     }, [songId]);
+
+
 
     return (
         <section className="home-section">
