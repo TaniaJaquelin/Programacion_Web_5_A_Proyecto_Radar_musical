@@ -81,7 +81,7 @@ describe('ExternalMusicController', () => {
 
     await controller.searchArtists(req as Request, res as Response);
 
-    expect(mockService.searchArtists).toHaveBeenCalledWith('Soda Stereo', 10);
+    expect(mockService.searchArtists).toHaveBeenCalledWith('Soda Stereo', 5);
     expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith(fakeArtists);
   });
