@@ -33,30 +33,13 @@ export default function AudioPlayer({
     const apiBase = import.meta.env.VITE_API_URL || "http://localhost:3000";
     const rawUrl = currentTrack?.audioUrl || "";
     const src = !rawUrl ? "" : rawUrl.startsWith("http") ? rawUrl : `${apiBase}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+    const onTogglePlayRef = useRef(onTogglePlay);
+    const onErrorRef = useRef(onError);
 
-    useEffect(() => {
-        const audio = audioRef.current;
-        if (!audio) return;
-        setTime(0);
-
-        if (!src) {
-            audio.pause();
-            if (isPlaying && currentTrack) {
-                onTogglePlay(false);
-                onError(`"${currentTrack.title}" has no audio file yet`);
-            }
-            return;
-        }
-
-        if (isPlaying) {
-            audio.play().catch(() => {
-                onTogglePlay(false);
-                onError(`Unable to play "${currentTrack?.title}"`);
-            });
-        } else {
-            audio.pause();
-        }
-    }, [currentTrack, isPlaying, src]);
+useEffect(() => {
+    onTogglePlayRef.current = onTogglePlay;
+    onErrorRef.current = onError;
+}, [onTogglePlay, onError]);
 
     const changeTrack = (step: number) => {
         if (!tracks.length) return;
