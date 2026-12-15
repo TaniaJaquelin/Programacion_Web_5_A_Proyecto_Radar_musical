@@ -1,7 +1,7 @@
 .upload-container {
     min-height: 100vh;
-    width: 100vw;
-    max-width: 100%;
+    flex: 1;
+    min-width: 0;
     background-color: #121212;
     color: #F3F4F6;
     display: flex;
@@ -22,42 +22,6 @@
     display: flex;
     flex-direction: column;
     gap: 22px;
-}
-
-.upload-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #121212;
-    padding-bottom: 16px;
-}
-
-.upload-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #F3F4F6;
-    text-decoration: none;
-}
-
-.upload-brand h1 {
-    font-size: 24px;
-    margin: 0;
-    text-align: left;
-}
-
-.upload-nav {
-    display: flex;
-    gap: 12px;
-}
-
-.upload-nav-link {
-    background-color: #121212;
-    color: #F3F4F6;
-    padding: 8px 16px;
-    border-radius: 10px;
-    font-size: 14px;
-    text-decoration: none;
 }
 
 .upload-nav-link:hover {
@@ -169,4 +133,15 @@
     .upload-right-column {
         width: 100%;
     }
+
+    .upload-layout{
+        flex-direction: column;
+    }
 }
+
+.upload-layout {
+    min-height: 100vh;
+    background-color: #121212;
+    display: flex;
+}
+
