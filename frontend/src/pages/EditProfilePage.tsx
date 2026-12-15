@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
 import "./UploadMusicPage.css";
 import "./EditProfilePage.css";
 import LabelInput from "../components/molecules/LabelInput";
@@ -10,6 +11,7 @@ import AlertMessage from "../components/molecules/AlertMessage";
 import Button from "../components/atoms/Button";
 import type { AlertState } from "../types/alert";
 import type { SelectOption } from "../types/forms";
+import { uploadArtistAvatar } from "../services/avatar.service";
 
 const ROLE_OPTIONS: SelectOption[] = [
     { value: "artist", label: "Artist" },
@@ -25,6 +27,7 @@ export default function EditProfilePage() {
     const [role, setRole] = useState("artist");
     const [bio, setBio] = useState("");
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
+    const [sending, setSending] = useState(false);
 
     //validation and alert hooks
     const [nameError, setNameError] = useState("");
@@ -57,48 +60,87 @@ export default function EditProfilePage() {
     }
 
     const validateForm = () => {
-        let isValid = true;
-
-        if (!name.trim()) {
-            setNameError("Display name is required");
-            isValid = false;
-        } else if (name.trim().length < 3) {
-            setNameError("Display name must have at least 3 characters");
-            isValid = false;
+        if (!avatarFile) {
+            setAlert({
+                type: "warning",
+                message: "Please select a profile picture"
+            });
+            return false;
         }
 
-        if (!email.trim()) {
-            setEmailError("Contact email is required");
-            isValid = false;
-        } else if (!email.includes("@") || !email.includes(".")) {
-            setEmailError("Enter a valid email address");
-            isValid = false;
+        const validType = ["image/jpeg", "image/png"]
+            .includes(avatarFile.type);
+
+        const validName = /\.(jpg|jpeg|png)$/i.test(avatarFile.name);
+
+        if (!validType || !validName) {
+            setAlert({
+                type: "warning",
+                message: "Only JPG and PNG images are allowed"
+            });
+            return false;
         }
 
-        if (role !== "artist" && role !== "listener") {
-            setRoleError("Select a valid role");
-            isValid = false;
+        if (avatarFile.size > 5 * 1024 * 1024) {
+            setAlert({
+                type: "warning",
+                message: "Image must be smaller than 5 MB"
+            });
+            return false;
         }
 
-        return isValid;
+        return true;
     }
 
-    const sendForm = (event: React.SubmitEvent<HTMLFormElement>) => {
+    const sendForm = async (event: React.SubmitEvent<HTMLFormElement>) => {
         event.preventDefault();
         setAlert(null);
 
-        if (!validateForm()) {
+        if (sending) return;
+
+        if (!validateForm() || !avatarFile) {
+            return;
+        }
+
+        const token = sessionStorage.getItem("authToken");
+
+        if (!token) {
             setAlert({
-                type: "warning",
-                message: "Please fix the marked profile fields before saving"
+                type: "error",
+                message: "Please sign in with an artist account"
             });
             return;
         }
 
-        setAlert({
-            type: "success",
-            message: `Profile changes for "${name.trim()}" validated and ready to save`
-        });
+        setSending(true);
+
+        try {
+            await uploadArtistAvatar(avatarFile, token);
+
+            setAlert({
+                type: "success",
+                message: "Profile picture updated successfully."
+            });
+
+        } catch (error) {
+            let message = "Could not update profile picture";
+
+            if (axios.isAxiosError(error)) {
+                const serverMessage = error.response?.data?.message;
+
+                if (typeof serverMessage === "string") {
+                    message = serverMessage;
+                }
+            }
+
+            setAlert({
+                type: "error",
+                message
+            });
+
+        } finally {
+            setSending(false);
+        }
     }
 
     return (
@@ -123,7 +165,7 @@ export default function EditProfilePage() {
                             <FileUploadField
                                 labelText="Profile Picture"
                                 buttonText="Upload Avatar"
-                                accept="image/png,image/jpeg,image/webp"
+                                accept="image/png,image/jpeg"
                                 hintText="Square image recommended"
                                 showImagePreview
                                 file={avatarFile}
@@ -176,7 +218,11 @@ export default function EditProfilePage() {
                         >
                             Cancel
                         </button>
-                        <Button buttonType="submit" buttonText="Save Changes" />
+                        <Button
+                            buttonType="submit"
+                            buttonText={sending ? "Saving..." : "Save Profile Picture"}
+                            disabled={sending}
+                        />
                     </div>
                 </form>
             </div>
