@@ -93,7 +93,7 @@ function LoginPage() {
         });
 
         setTimeout(() => {
-            navigate("/artists");
+            navigate("/home");
         }, 1000);
     }
 
