@@ -7,6 +7,7 @@ import AudioPlayer from "../components/molecules/AudioPlayer";
 import type { AlertState } from "../types/alert";
 import type { CatalogTrack } from "../types/catalog";
 import Recommendations from "../components/recommendations/Recommendations";
+import Sidebar from "../components/organisms/Sidebar";
 
 const DEFAULT_GENRE_FILTERS = ["All", "Electronic", "Indie Rock", "Ambient", "Neo-Soul", "Synthwave", "Rock", "Pop"];
 
@@ -121,33 +122,7 @@ export default function HomePage() {
     return (
         <>
             <div className="home-layout">
-                <aside className="home-sidebar">
-                    <div>
-                        <div className="home-logo">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                                <circle cx="12" cy="12" r="10" stroke="#7C3AED" strokeWidth="2.2" />
-                                <circle cx="12" cy="12" r="4" fill="#3B82F6" />
-                            </svg>
-                            <h2>Radar Musical</h2>
-                        </div>
-
-                        <nav className="home-nav">
-                            <Link to="/home" className="home-nav-link home-nav-link-active">Home</Link>
-                            <Link to="/artists" className="home-nav-link">Artists</Link>
-                            <Link to="/upload" className="home-nav-link">Upload Music</Link>
-                            <Link to="/profile/edit" className="home-nav-link">Edit Profile</Link>
-                            <Link to="/" className="home-nav-link">Sign Out</Link>
-                        </nav>
-                    </div>
-
-                    <div className="home-user-card">
-                        <div className="home-user-avatar">RM</div>
-                        <div className="home-user-info">
-                            <span className="home-user-name">Explorer</span>
-                            <span className="home-user-role">Radar Member</span>
-                        </div>
-                    </div>
-                </aside>
+                <Sidebar />
 
                 <main className="home-main">
                     <header className="home-topbar">

@@ -7,91 +7,6 @@
     box-sizing: border-box;
 }
 
-.home-sidebar {
-    width: 230px;
-    background-color: #1F1F23;
-    padding: 24px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex-shrink: 0;
-    border-right: 1px solid #121212;
-}
-
-.home-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 28px;
-}
-
-.home-logo h2 {
-    font-size: 20px;
-    margin: 0;
-    color: #F3F4F6;
-    text-align: left;
-}
-
-.home-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.home-nav-link {
-    color: #9CA3AF;
-    text-decoration: none;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 14px;
-    text-align: left;
-}
-
-.home-nav-link:hover,
-.home-nav-link-active {
-    background-color: #7C3AED;
-    color: #F3F4F6;
-}
-
-.home-user-card {
-    background-color: #121212;
-    border-radius: 10px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.home-user-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background-color: #7C3AED;
-    color: #F3F4F6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 13px;
-}
-
-.home-user-info {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-}
-
-.home-user-name {
-    color: #F3F4F6;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.home-user-role {
-    color: #9CA3AF;
-    font-size: 12px;
-}
-
 .home-main {
     flex: 1;
     padding: 24px 32px;
@@ -485,11 +400,6 @@
 @media (max-width: 768px) {
     .home-layout {
         flex-direction: column;
-    }
-
-    .home-sidebar {
-        width: 100%;
-        box-sizing: border-box;
     }
 
     .player-volume-area {
